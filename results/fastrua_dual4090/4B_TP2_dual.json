@@ -1,0 +1,41 @@
+{
+  "tag": "4B_TP2_dual",
+  "mode": "single",
+  "model": "fast-rua-4b-sft",
+  "regimes": {
+    "rt_256": {
+      "n": 20,
+      "prompt_tokens_mean": 627.5,
+      "completion_tokens_mean": 83.3,
+      "ttft_ms_mean": 209.42,
+      "ttft_ms_p50": 203.61,
+      "decode_ms_mean": 514.15,
+      "tpot_ms_mean": 6.24,
+      "decode_tps_mean": 160.2,
+      "total_ms_mean": 723.56,
+      "total_ms_p50": 719.32,
+      "total_ms_p95": 754.54,
+      "effective_hz": 1.38,
+      "L_avg_ms": 1085.34,
+      "L_worst_ms": 1447.12,
+      "sample_output": "```json\n<action>\n{\"arm\": {\"x\": 39.0, \"y\": -3.65, \"z\": 19.22, \"roll\": 3.14, \"pitch\": 0.01, \"yaw\": 0.2}, \"gripper\": {\"width\": 7.8}}\n</action>\n```"
+    },
+    "libero_512_3turn": {
+      "n": 20,
+      "prompt_tokens_mean": 2396.5,
+      "completion_tokens_mean": 69,
+      "ttft_ms_mean": 380.83,
+      "ttft_ms_p50": 380.6,
+      "decode_ms_mean": 428.32,
+      "tpot_ms_mean": 6.3,
+      "decode_tps_mean": 158.8,
+      "total_ms_mean": 809.15,
+      "total_ms_p50": 809.68,
+      "total_ms_p95": 824.66,
+      "effective_hz": 1.24,
+      "L_avg_ms": 1213.73,
+      "L_worst_ms": 1618.3,
+      "sample_output": "```json\n{\"arm\": {\"x\": 2.5, \"y\": -1.2, \"z\": -3.0, \"roll\": 0.0, \"pitch\": 0.0, \"yaw\": 0.0}, \"gripper\": {\"width\": 0.0}}\n```"
+    }
+  }
+}

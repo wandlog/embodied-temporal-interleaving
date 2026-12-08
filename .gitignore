@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets & local env
+.env
+*.key
+*secret*
+
+# Large weights, datasets & caches
+checkpoints/
+weights/
+*.pt
+*.pth
+*.safetensors
+*.ckpt
+*.bin
+*.tar.gz
+*.zip
+workspace/
+logs/
+tmp/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

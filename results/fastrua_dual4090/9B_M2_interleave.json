@@ -1,0 +1,47 @@
+{
+  "tag": "9B_M2_interleave",
+  "mode": "interleave",
+  "model": "fast-rua-9b-sft",
+  "regimes": {
+    "rt_256": {
+      "n_steady": 26,
+      "M_workers": 2,
+      "stagger_ms_target": 1275.7,
+      "prompt_tokens_mean": 627.5,
+      "completion_tokens_mean": 89.6,
+      "ttft_ms_mean": 230.45,
+      "tpot_ms_mean": 17.81,
+      "total_ms_mean": 1808.28,
+      "total_ms_p50": 1576.72,
+      "total_ms_p95": 2493.8,
+      "queue_ms_mean": 0.01,
+      "e2e_obs_to_act_ms_mean": 1808.3,
+      "action_period_dt_ms_mean": 1240.82,
+      "effective_hz": 0.81,
+      "L_avg_ms": 2438.39,
+      "L_worst_ms": 3058.8,
+      "out_of_order_count": 0,
+      "sample_output": "```json\n{\"arm\": {\"x\": 76.45, \"y\": 14.46, \"z\": -2.44, \"roll\": 3.14, \"pitch\": 0.01, \"yaw\": 0.1}, \"gripper\": {\"width\": 7.8}}\n```"
+    },
+    "libero_512_3turn": {
+      "n_steady": 26,
+      "M_workers": 2,
+      "stagger_ms_target": 876.66,
+      "prompt_tokens_mean": 2407,
+      "completion_tokens_mean": 69,
+      "ttft_ms_mean": 480.72,
+      "tpot_ms_mean": 17.97,
+      "total_ms_mean": 1702.69,
+      "total_ms_p50": 1701.34,
+      "total_ms_p95": 1719.93,
+      "queue_ms_mean": 0.01,
+      "e2e_obs_to_act_ms_mean": 1702.71,
+      "action_period_dt_ms_mean": 875.76,
+      "effective_hz": 1.14,
+      "L_avg_ms": 2141.48,
+      "L_worst_ms": 2579.36,
+      "out_of_order_count": 0,
+      "sample_output": "```json\n{\"arm\": {\"x\": 2.5, \"y\": -1.2, \"z\": -3.0, \"roll\": 0.0, \"pitch\": 0.0, \"yaw\": 0.0}, \"gripper\": {\"width\": 0.0}}\n```"
+    }
+  }
+}
