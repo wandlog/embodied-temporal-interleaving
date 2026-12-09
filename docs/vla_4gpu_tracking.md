@@ -52,7 +52,9 @@
 - 等权 `1/M` 平均把滞后时间分布在 $[T_{\text{inf}}, 2T_{\text{inf}}]$ 的 $M$ 个块同等加权，有效观测延迟退回 $1.5\,T_{\text{inf}}$——相当于把多卡带来的低延迟红利全换成了平滑度，在 `240 ms` 慢卡上高速过弯会明显外漂。
 - **`ExpFade` 实现**（见 `src/scheduler/exp_fade.py`）：
 
-$$w_i(t) = \exp\!\left(-\frac{\max(0,\; t - t_{\text{cap},i} - T_{\text{inf}})}{\tau_d}\right) \cdot \min\!\left(1,\; \frac{t - t_{\text{arr},i}}{T_{\text{fade}}}\right)$$
+```math
+w_i(t) = \exp\left(-\frac{\max(0,\; t - t_{\mathrm{cap},i} - T_{\mathrm{inf}})}{\tau_d}\right) \cdot \min\left(1,\; \frac{t - t_{\mathrm{arr},i}}{T_{\mathrm{fade}}}\right)
+```
 
 ### 真实 4 × RTX 4090（`T_inf = 120 ms`，4 轨迹汇总）
 
@@ -74,5 +76,5 @@ $$w_i(t) = \exp\!\left(-\frac{\max(0,\; t - t_{\text{cap},i} - T_{\text{inf}})}{
 
 对追踪轨迹做互相关去相位滞后后，误差来源很清楚：
 1. **LoRA 纯视觉/空间定位误差**：仅 `1.9–2.6 cm`；
-2. **无速度前馈的纯比例律下限**（$K_p = 6.0$）：单帧观测看不到目标速度，即使 0 ms 理想控制器也有 `1.1–4.7 cm` 稳态拖尾；
+2. **无速度前馈的纯比例律下限**（$`K_p = 6.0`$）：单帧观测看不到目标速度，即使 0 ms 理想控制器也有 `1.1–4.7 cm` 稳态拖尾；
 3. **静止目标 Chunk + 延迟跳步导致的增益衰减**：按延迟跳读到 `120–180 ms` 处的衰减速度，把有效增益从 $K_p=6.0$ 压到 $K_{\text{eff}} \approx 2.4$，占了动态误差的一半以上。这也是后续如果继续做模型侧改进时最值钱的方向（多帧历史 + 显式延迟条件 $\tau$）。

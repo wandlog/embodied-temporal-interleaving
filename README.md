@@ -18,18 +18,22 @@
 - **防雪崩约束**：固定派发周期必须留微小余量 $\Delta t \ge T_{\text{p95}} / M$（或采用忙时丢帧）；实测只要 $\Delta t < T_1 / M$ 就会在服务端堆积请求队列，导致延迟一路雪崩。
 
 ### 1.2 单调序号门控（Monotonic Sequence Gate）
-- 在本地 4×4090 上单次推理抖动极小（`std < 4 ms`），天然 `0` 乱序；但在云端 API（`±200–270 ms` 抖动 + 偶发数秒长尾）或高负载异构节点上，$M \ge 3$ 会出现后发先至（Out-of-Order）。
+- 在本地 4×4090 上单次推理抖动极小（`std < 4 ms`），天然 `0` 乱序；但在云端 API（`±200–270 ms` 抖动 + 偶发数秒长尾）或高负载异构节点上，$`M \ge 3`$ 会出现后发先至（Out-of-Order）。
 - 门控规则极简：只接受 `seq_id > max_applied_seq` 的返回块，过期晚到块直接丢弃（[`src/scheduler/cloud_interleave.py`](src/scheduler/cloud_interleave.py)）。
 - 相比传统通信里的 Jitter Buffer 重排，**Drop-Stale 零等待延迟**，不仅彻底消除 `0%` 时序回退，还顺带充当了**云端长尾防火墙**——更新的错峰请求会自动超车并淘汰卡住的慢请求。
 
 ### 1.3 延迟对齐与 `ExpFade` 指数权重衰减融合（核心控制律）
-多路交织在每个时刻有最多 $M$ 个重叠的 action chunk 同时存活，每个块都基于不同的历史观测时刻 $t_{\text{cap},i}$ 生成。在 `100 Hz` 伺服循环中，先按真实观测时刻索引到当前对齐步：
+多路交织在每个时刻有最多 $M$ 个重叠的 action chunk 同时存活，每个块都基于不同的历史观测时刻 $`t_{\mathrm{cap},i}`$ 生成。在 `100 Hz` 伺服循环中，先按真实观测时刻索引到当前对齐步：
 
-$$k_i(t) = \operatorname{round}\!\left(\frac{t - t_{\text{cap},i}}{\Delta t_{\text{act}}}\right)$$
+```math
+k_i(t) = \mathrm{round}\left(\frac{t - t_{\mathrm{cap},i}}{\Delta t_{\mathrm{act}}}\right)
+```
 
 再按**超出基础推理延迟的额外滞后时间**做指数衰减，并叠加新块到达后的线性淡入（[`src/scheduler/exp_fade.py`](src/scheduler/exp_fade.py)）：
 
-$$w_i(t) = \exp\!\left(-\frac{\max(0,\; t - t_{\text{cap},i} - T_{\text{inf}})}{\tau_d}\right) \cdot \min\!\left(1,\; \frac{t - t_{\text{arr},i}}{T_{\text{fade}}}\right), \qquad a(t) = \frac{\sum_i w_i(t)\,a_i[k_i(t)]}{\sum_i w_i(t)}$$
+```math
+w_i(t) = \exp\left(-\frac{\max(0,\; t - t_{\mathrm{cap},i} - T_{\mathrm{inf}})}{\tau_d}\right) \cdot \min\left(1,\; \frac{t - t_{\mathrm{arr},i}}{T_{\mathrm{fade}}}\right), \qquad a(t) = \frac{\sum_i w_i(t)\,a_i[k_i(t)]}{\sum_i w_i(t)}
+```
 
 为什么要这样设计而不是直接切最新块或做等权 `1/M` 平均：
 - **直接切最新块（`Last`）**：观测最新鲜，但 Flow-Matching / Diffusion 策略每次采样的动作块存在方差，33 Hz 频切直接把关节 Jerk 拉到 `107.2 rad/s³`。
@@ -72,42 +76,71 @@ $$w_i(t) = \exp\!\left(-\frac{\max(0,\; t - t_{\text{cap},i} - T_{\text{inf}})}{
 
 在动态追踪实验中有一个直观问题：**为什么 `T_inf = 120 ms` 的 4 卡交织只比单卡异步把平均观测延迟缩短了 `45 ms`，追踪误差却能从 `9.37 cm` 压到 `7.76 cm`？以及为什么 4 卡极限也仍会滞后目标约 `7–8 cm`？** 下面给出闭式推导并与实测逐项对照。
 
-### 3.1 各调度/融合模式的有效观测延迟 $L_{\text{eff}}$（AoI）
+### 3.1 各调度/融合模式的有效观测延迟 $`L_{\mathrm{eff}}`$（AoI）
 
-定义**有效观测延迟**（即实时控制中的 Age of Information, AoI）为当前执行的动作所依据的图像从采集时刻 $t_{\text{cap}}$ 到执行时刻 $t$ 的时间差。设单副本推理耗时为 $T_{\text{inf}}$，$M$ 个副本以间隔 $\Delta t = T_{\text{inf}} / M$ 错峰派发。任意时刻 $t$，最新可用块的观测延迟在 $[T_{\text{inf}},\; T_{\text{inf}} + \Delta t]$ 内均匀扫过，较早的 $k$ 号块（$k = 0, \dots, M-1$）观测延迟为 $d_k(t) = d_0(t) + k \Delta t$：
+定义**有效观测延迟**（即实时控制中的 Age of Information, AoI）为当前执行的动作所依据的图像从采集时刻 $`t_{\mathrm{cap}}`$ 到执行时刻 $t$ 的时间差。设单副本推理耗时为 $`T_{\mathrm{inf}}`$，$`M`$ 个副本以间隔 $`\Delta t = T_{\mathrm{inf}} / M`$ 错峰派发。任意时刻 $t$，最新可用块的观测延迟在 $`[T_{\mathrm{inf}},\; T_{\mathrm{inf}} + \Delta t]`$ 内均匀扫过，较早的 $k$ 号块（$`k = 0, \dots, M-1`$）观测延迟为 $`d_k(t) = d_0(t) + k \Delta t`$：
 
-1. **同步执行 `M1_Sync`**（每块执行时长 $T_{\text{exec}} = H_e \Delta t_{\text{ctrl}}$，如 8 步 @ 15 Hz = `533 ms`）：
-   $$L_{\text{avg}}^{\text{Sync}} = T_{\text{inf}} + \frac{T_{\text{exec}}}{2}, \qquad L_{\text{worst}}^{\text{Sync}} = T_{\text{inf}} + T_{\text{exec}}$$
+1. **同步执行 `M1_Sync`**（每块执行时长 $`T_{\mathrm{exec}} = H_e \Delta t_{\mathrm{ctrl}}`$，如 8 步 @ 15 Hz = `533 ms`）：
+
+   ```math
+   L_{\mathrm{avg}}^{\mathrm{Sync}} = T_{\mathrm{inf}} + \frac{T_{\mathrm{exec}}}{2}, \qquad L_{\mathrm{worst}}^{\mathrm{Sync}} = T_{\mathrm{inf}} + T_{\mathrm{exec}}
+   ```
+
 2. **多卡硬切换 `M`-way `Last`**：
-   $$L_{\text{avg}}^{\text{Last}}(M) = T_{\text{inf}} + \frac{\Delta t}{2} = \left(1 + \frac{1}{2M}\right)T_{\text{inf}}, \qquad L_{\text{worst}}^{\text{Last}}(M) = \left(1 + \frac{1}{M}\right)T_{\text{inf}}$$
-   代入 $T_{\text{inf}} = 120\text{ ms}$：$M=1$ 为 `180 ms`，$M=2$ 为 `150 ms`，$M=4$ 为 `135 ms`。
+
+   ```math
+   L_{\mathrm{avg}}^{\mathrm{Last}}(M) = T_{\mathrm{inf}} + \frac{\Delta t}{2} = \left(1 + \frac{1}{2M}\right)T_{\mathrm{inf}}, \qquad L_{\mathrm{worst}}^{\mathrm{Last}}(M) = \left(1 + \frac{1}{M}\right)T_{\mathrm{inf}}
+   ```
+
+   代入 $`T_{\mathrm{inf}} = 120\text{ ms}`$：$`M=1`$ 为 `180 ms`，$`M=2`$ 为 `150 ms`，$`M=4`$ 为 `135 ms`。
+
 3. **等权 `1/M` 平均（为什么会吃掉多卡新鲜度）**：
-   $$L_{\text{avg}}^{\text{Eq}}(M) = \frac{1}{M}\sum_{k=0}^{M-1}\left(T_{\text{inf}} + \left(k + \frac{1}{2}\right)\frac{T_{\text{inf}}}{M}\right) = \frac{3}{2}\,T_{\text{inf}} = L_{\text{avg}}^{\text{Last}}(1)$$
+
+   ```math
+   L_{\mathrm{avg}}^{\mathrm{Eq}}(M) = \frac{1}{M}\sum_{k=0}^{M-1}\left(T_{\mathrm{inf}} + \left(k + \frac{1}{2}\right)\frac{T_{\mathrm{inf}}}{M}\right) = \frac{3}{2}\,T_{\mathrm{inf}} = L_{\mathrm{avg}}^{\mathrm{Last}}(1)
+   ```
+
    等权平均后的期望观测延迟**与卡数 $M$ 无关**，恒等于单卡异步的 `1.5 T_inf`，多卡带来的低延迟红利被全额抵消。
-4. **`ExpFade` 指数衰减融合**：令衰减比 $r = e^{-\Delta t / \tau_d}$，等比数列求和得到相对 `Last` 的附加延迟惩罚 $\Delta L_{\text{decay}}$，再叠加新块线性淡入引起的首槽偏移 $\Delta L_{\text{fade}} \approx \frac{1}{4}\min(T_{\text{fade}}, \Delta t)$：
-   $$L_{\text{eff}}^{\text{ExpFade}}(M, \tau_d, T_{\text{fade}}) = \left(1 + \frac{1}{2M}\right)T_{\text{inf}} + \Delta t\left(\frac{r}{1 - r} - \frac{M\,r^M}{1 - r^M}\right) + \frac{1}{4}\min(T_{\text{fade}}, \Delta t)$$
 
-### 3.2 稳态跟随距离 $e_{\text{ss}}$：线性延迟 vs 静态 Chunk 指数衰减惩罚
+4. **`ExpFade` 指数衰减融合**：令衰减比 $`r = e^{-\Delta t / \tau_d}`$，等比数列求和得到相对 `Last` 的附加延迟惩罚 $`\Delta L_{\mathrm{decay}}`$，再叠加新块线性淡入引起的首槽偏移 $`\Delta L_{\mathrm{fade}} \approx \frac{1}{4}\min(T_{\mathrm{fade}}, \Delta t)`$：
 
-设目标以速率 $v = \|\dot{x}^*(t)\|$ 运动，单帧 VLA 演示策略为无速度前馈的比例视觉伺服 $\dot{x}_{\text{demo}}(s) = K_p (x^*_{\text{cap}} - x_{\text{demo}}(s))$（本文实验 $K_p = 6.0\text{ s}^{-1}$）。
+   ```math
+   L_{\mathrm{eff}}^{\mathrm{ExpFade}}(M, \tau_d, T_{\mathrm{fade}}) = \left(1 + \frac{1}{2M}\right)T_{\mathrm{inf}} + \Delta t\left(\frac{r}{1 - r} - \frac{M\,r^M}{1 - r^M}\right) + \frac{1}{4}\min(T_{\mathrm{fade}}, \Delta t)
+   ```
 
-- **情况 A（理想实时闭环，无开环 Chunk 衰减）**：若控制器直接执行 $\dot{x}(t) = K_p\big(x^*(t - L_{\text{eff}}) - x(t)\big)$，稳态下 $\dot{x} = v$ 且 $x^*(t - L_{\text{eff}}) = x^*(t) - v L_{\text{eff}}$，加上机械臂底层 PD 伺服滞后 $\tau_{\text{act}}$，稳态距离与 $L_{\text{eff}}$ 呈**线性关系**：
-  $$e_{\text{ss}}^{\text{linear}} = v\left(\frac{1}{K_p} + L_{\text{eff}} + \tau_{\text{act}}\right)$$
-- **情况 B（真实 Action Chunking + 延迟跳步索引）**：VLA 生成的 action chunk 假设目标在预测窗口内静止于 $x^*_{\text{cap}}$，因此块内规划速度沿步长指数衰减 $v_{\text{chunk}}(s) = K_p e^{-K_p s}(x^*_{\text{cap}} - x_{\text{cap}})$。当控制器按延迟对齐跳读到 $s = L_{\text{eff}}$ 处时，实际执行速度满足：
-  $$\dot{x}(t) = K_p\,e^{-K_p L_{\text{eff}}}\,\big(x^*(t - L_{\text{eff}}) - x(t - L_{\text{eff}})\big)$$
-  稳态时机器人与目标同速运动，捕获时刻间距 $x^*(t - L_{\text{eff}}) - x(t - L_{\text{eff}}) = e_{\text{dyn}}$，令 $\dot{x}(t) = v$ 即得有效伺服增益退化为 $K_{\text{eff}} = K_p e^{-K_p L_{\text{eff}}}$，叠加机械臂底层伺服滞后 $v\tau_{\text{act}}$ 与静态视觉/IK 残差 $\epsilon_0$，得到完整稳态跟随距离公式：
+### 3.2 稳态跟随距离 $`e_{\mathrm{ss}}`$：线性延迟 vs 静态 Chunk 指数衰减惩罚
 
-$$e_{\text{ss}} = \sqrt{\left(\frac{\bar{v}}{K_p}\,e^{K_p L_{\text{eff}}} + \bar{v}\,\tau_{\text{act}}\right)^2 + \epsilon_0^2}$$
+设目标以速率 $`v = \|\dot{x}^*(t)\|`$ 运动，单帧 VLA 演示策略为无速度前馈的比例视觉伺服 $`\dot{x}_{\mathrm{demo}}(s) = K_p (x^*_{\mathrm{cap}} - x_{\mathrm{demo}}(s))`$（本文实验 $`K_p = 6.0\text{ s}^{-1}`$）。
+
+- **情况 A（理想实时闭环，无开环 Chunk 衰减）**：若控制器直接执行 $`\dot{x}(t) = K_p(x^*(t - L_{\mathrm{eff}}) - x(t))`$，稳态下 $`\dot{x} = v`$ 且 $`x^*(t - L_{\mathrm{eff}}) = x^*(t) - v L_{\mathrm{eff}}`$，加上机械臂底层 PD 伺服滞后 $`\tau_{\mathrm{act}}`$，稳态距离与 $`L_{\mathrm{eff}}`$ 呈**线性关系**：
+
+  ```math
+  e_{\mathrm{ss}}^{\mathrm{linear}} = v\left(\frac{1}{K_p} + L_{\mathrm{eff}} + \tau_{\mathrm{act}}\right)
+  ```
+
+- **情况 B（真实 Action Chunking + 延迟跳步索引）**：VLA 生成的 action chunk 假设目标在预测窗口内静止于 $`x^*_{\mathrm{cap}}`$，因此块内规划速度沿步长指数衰减 $`v_{\mathrm{chunk}}(s) = K_p e^{-K_p s}(x^*_{\mathrm{cap}} - x_{\mathrm{cap}})`$。当控制器按延迟对齐跳读到 $`s = L_{\mathrm{eff}}`$ 处时，实际执行速度满足：
+
+  ```math
+  \dot{x}(t) = K_p\,e^{-K_p L_{\mathrm{eff}}}\,\big(x^*(t - L_{\mathrm{eff}}) - x(t - L_{\mathrm{eff}})\big)
+  ```
+
+  稳态时机器人与目标同速运动，捕获时刻间距 $`x^*(t - L_{\mathrm{eff}}) - x(t - L_{\mathrm{eff}}) = e_{\mathrm{dyn}}`$，令 $`\dot{x}(t) = v`$ 即得有效伺服增益退化为 $`K_{\mathrm{eff}} = K_p e^{-K_p L_{\mathrm{eff}}}`$，叠加机械臂底层伺服滞后 $`v\tau_{\mathrm{act}}`$ 与静态视觉/IK 残差 $`\epsilon_0`$，得到完整稳态跟随距离公式：
+
+```math
+e_{\mathrm{ss}} = \sqrt{\left(\frac{\bar{v}}{K_p}\,e^{K_p L_{\mathrm{eff}}} + \bar{v}\,\tau_{\mathrm{act}}\right)^2 + \epsilon_0^2}
+```
 
 将其主项做泰勒展开，三层误差来源一目了然：
 
-$$\frac{\bar{v}}{K_p}\,e^{K_p L_{\text{eff}}} = \underbrace{\frac{\bar{v}}{K_p}}_{\text{无速度前馈比例滞后}} + \underbrace{\bar{v}\,L_{\text{eff}}}_{\text{观测传输滞后}} + \underbrace{\frac{1}{2}\,\bar{v}\,K_p\,L_{\text{eff}}^2 + \mathcal{O}(L_{\text{eff}}^3)}_{\text{静态 Chunk 跳步增益衰减的非线性惩罚}}$$
+```math
+\frac{\bar{v}}{K_p}\,e^{K_p L_{\mathrm{eff}}} = \underbrace{\frac{\bar{v}}{K_p}}_{\text{无速度前馈比例滞后}} + \underbrace{\bar{v}\,L_{\mathrm{eff}}}_{\text{观测传输滞后}} + \underbrace{\frac{1}{2}\,\bar{v}\,K_p\,L_{\mathrm{eff}}^2 + \mathcal{O}(L_{\mathrm{eff}}^3)}_{\text{静态 Chunk 跳步增益衰减的非线性惩罚}}
+```
 
-这就解释了为何灵敏度 $\frac{\partial e_{\text{ss}}}{\partial L_{\text{eff}}} \propto \bar{v}\,e^{K_p L_{\text{eff}}}$ 在 $K_p L_{\text{eff}} \sim 1$ 时呈**超线性放大**：用时间交织把 $L_{\text{eff}}$ 压低 `30–45 ms`，能同时把有效增益 $K_{\text{eff}}$ 从 `2.04` 救回 `2.67`，换来远超 $\bar{v}\,\Delta L$ 的实际追踪增益。
+这就解释了为何灵敏度 $`\frac{\partial e_{\mathrm{ss}}}{\partial L_{\mathrm{eff}}} \propto \bar{v}\,e^{K_p L_{\mathrm{eff}}}`$ 在 $`K_p L_{\mathrm{eff}} \sim 1`$ 时呈**超线性放大**：用时间交织把 $`L_{\mathrm{eff}}`$ 压低 `30–45 ms`，能同时把有效增益 $`K_{\mathrm{eff}}`$ 从 `2.04` 救回 `2.67`，换来远超 $`\bar{v}\,\Delta L`$ 的实际追踪增益。
 
 ### 3.3 理论预测 vs 真实 4 × RTX 4090 实测对账（1.0× 8 字轨迹）
 
-1.0× 8 字轨迹 $x^*(t)=0.470+0.070\sin(2t),\; y^*(t)=0.180\sin(t)$ 的精确平均速率 $\bar{v} = 0.156\text{ m/s}$；代入实验固定参数 $K_p = 6.0\text{ s}^{-1}$、$T_{\text{inf}} = 120\text{ ms}$、机械臂底层 PD 滞后 $\tau_{\text{act}} = 95\text{ ms}$ 与去滞后实测的 LoRA 静态残差 $\epsilon_0 = 2.2\text{ cm}$：
+1.0× 8 字轨迹 $`x^*(t)=0.470+0.070\sin(2t),\; y^*(t)=0.180\sin(t)`$ 的精确平均速率 $`\bar{v} = 0.156\text{ m/s}`$；代入实验固定参数 $`K_p = 6.0\text{ s}^{-1}`$、$`T_{\mathrm{inf}} = 120\text{ ms}`$、机械臂底层 PD 滞后 $`\tau_{\mathrm{act}} = 95\text{ ms}`$ 与去滞后实测的 LoRA 静态残差 $`\epsilon_0 = 2.2\text{ cm}`$：
 
 | 模式 | 理论有效观测延迟 $L_{\text{eff}}$ | 退化增益 $K_{\text{eff}}$ | **公式预测 $e_{\text{ss}}$** | **4×4090 实测均值** | 误差残差 |
 |---|---:|---:|---:|---:|---:|
