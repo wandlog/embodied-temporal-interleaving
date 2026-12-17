@@ -1,0 +1,1730 @@
+[
+  {
+    "scenario": "S1",
+    "scenario_name": "S1_Dynamic3Cube_Switch",
+    "mode": "A0_Serial_M1_Sync",
+    "success": true,
+    "exec_time_s": 5.06,
+    "cloud_freeze_s": 8.19,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 13.25,
+    "inter_stage_stall_sum_s": 5.56,
+    "cloud_calls": 4,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 420.49,
+    "switch_jerk_rms": 284.75,
+    "switch_jerk_peak": 1168.37,
+    "track_err_mean_cm": 8.49,
+    "vla_lat_mean_ms": 129.9,
+    "goal_detail": {
+      "completed": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ],
+      "expected": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ]
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(blue)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 2.624,
+        "prompt_tok": 826,
+        "cached_tok": 512,
+        "reasoning_tok": 132,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "Task requires tracking the primary-color cube that is neither red nor blue (yellow) first, so the next subtask is a 1.4s TRACK lock on the yellow cube."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 2,
+        "t_cap": 1.4,
+        "lat_s": 1.811,
+        "prompt_tok": 1366,
+        "cached_tok": 768,
+        "reasoning_tok": 18,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "blue",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "Yellow tracking is complete, so the next subtask is switching to a 1.4s TRACK lock on the blue cube."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 3,
+        "t_cap": 3.64,
+        "lat_s": 1.447,
+        "prompt_tok": 1771,
+        "cached_tok": 1280,
+        "reasoning_tok": 17,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "Yellow and blue tracking are complete, so the final subtask is switching to a 1.4s TRACK lock on the red cube."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 4,
+        "t_cap": 5.06,
+        "lat_s": 2.307,
+        "prompt_tok": 2182,
+        "cached_tok": 1664,
+        "reasoning_tok": 14,
+        "n_subtasks": 0,
+        "subtasks": [],
+        "note": "All three tracking subtasks (yellow, blue, red) are complete, so the task is finished."
+      }
+    ]
+  },
+  {
+    "scenario": "S1",
+    "scenario_name": "S1_Dynamic3Cube_Switch",
+    "mode": "A1_Serial_M2_ExpFade",
+    "success": true,
+    "exec_time_s": 4.82,
+    "cloud_freeze_s": 5.96,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 10.78,
+    "inter_stage_stall_sum_s": 4.59,
+    "cloud_calls": 4,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 272.9,
+    "switch_jerk_rms": 262.89,
+    "switch_jerk_peak": 966.92,
+    "track_err_mean_cm": 6.99,
+    "vla_lat_mean_ms": 119.7,
+    "goal_detail": {
+      "completed": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ],
+      "expected": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ]
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(blue)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.367,
+        "prompt_tok": 826,
+        "cached_tok": 512,
+        "reasoning_tok": 95,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "The cube that is a primary color and neither red nor blue is yellow; first subtask is to track yellow for 1.4s, as no tracking has been completed yet."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 2,
+        "t_cap": 1.4,
+        "lat_s": 1.311,
+        "prompt_tok": 1313,
+        "cached_tok": 768,
+        "reasoning_tok": 13,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "blue",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "Yellow tracking is done; next switch to tracking the blue cube for 1.4s."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 3,
+        "t_cap": 3.4,
+        "lat_s": 2.0,
+        "prompt_tok": 1705,
+        "cached_tok": 1280,
+        "reasoning_tok": 13,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "Yellow and blue tracking are done; next switch to tracking the red cube for 1.4s."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 4,
+        "t_cap": 4.82,
+        "lat_s": 1.28,
+        "prompt_tok": 2104,
+        "cached_tok": 1664,
+        "reasoning_tok": 12,
+        "n_subtasks": 0,
+        "subtasks": [],
+        "note": "All three tracking subtasks (yellow, blue, red) are complete, so the task is finished."
+      }
+    ]
+  },
+  {
+    "scenario": "S1",
+    "scenario_name": "S1_Dynamic3Cube_Switch",
+    "mode": "A2_Async_NoEpochGate",
+    "success": true,
+    "exec_time_s": 4.88,
+    "cloud_freeze_s": 1.71,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 6.59,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 1,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 351.68,
+    "switch_jerk_rms": 537.24,
+    "switch_jerk_peak": 1263.67,
+    "track_err_mean_cm": 6.89,
+    "vla_lat_mean_ms": 120.5,
+    "goal_detail": {
+      "completed": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ],
+      "expected": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ]
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(blue)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.711,
+        "prompt_tok": 817,
+        "cached_tok": 384,
+        "reasoning_tok": 47,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:1.4"
+          ],
+          [
+            "TRACK",
+            "blue",
+            "track_lock:1.4"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "The primary color that is neither red nor blue is yellow, so track yellow then blue then red, all as TRACK-only subtasks with 1.4s locks."
+      }
+    ]
+  },
+  {
+    "scenario": "S1",
+    "scenario_name": "S1_Dynamic3Cube_Switch",
+    "mode": "A3_Full_DualLoop",
+    "success": true,
+    "exec_time_s": 4.84,
+    "cloud_freeze_s": 1.65,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 6.49,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 1,
+    "dropped_zombie_chunks": 4,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 370.58,
+    "switch_jerk_rms": 350.87,
+    "switch_jerk_peak": 1198.14,
+    "track_err_mean_cm": 6.89,
+    "vla_lat_mean_ms": 120.3,
+    "goal_detail": {
+      "completed": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ],
+      "expected": [
+        [
+          "TRACK",
+          "yellow"
+        ],
+        [
+          "TRACK",
+          "blue"
+        ],
+        [
+          "TRACK",
+          "red"
+        ]
+      ]
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(blue)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.647,
+        "prompt_tok": 817,
+        "cached_tok": 384,
+        "reasoning_tok": 37,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:1.4"
+          ],
+          [
+            "TRACK",
+            "blue",
+            "track_lock:1.4"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.4"
+          ]
+        ],
+        "note": "The primary color that is neither red nor blue is yellow, followed by blue and then red, using only TRACK subtasks."
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "scenario_name": "S2_Hurdle6Stage_Sort",
+    "mode": "A0_Serial_M1_Sync",
+    "success": false,
+    "exec_time_s": 37.0,
+    "cloud_freeze_s": 21.21,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 58.21,
+    "inter_stage_stall_sum_s": 19.67,
+    "cloud_calls": 10,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 483.8,
+    "switch_jerk_rms": 845.0,
+    "switch_jerk_peak": 4717.02,
+    "track_err_mean_cm": 5.72,
+    "vla_lat_mean_ms": 132.3,
+    "goal_detail": {
+      "yellow_to_green_pad": {
+        "dist_cm": 6.92,
+        "z_cm": 3.03,
+        "ok": true
+      },
+      "red_to_purple_pad": {
+        "dist_cm": 35.85,
+        "z_cm": 2.4,
+        "ok": false
+      }
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(yellow)",
+      "PICK(yellow)",
+      "TRACK(red)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.54,
+        "prompt_tok": 835,
+        "cached_tok": 512,
+        "reasoning_tok": 196,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ]
+        ],
+        "note": "Warm-colored non-red cube is the yellow cube; first subtask is to track/center above the yellow cube before picking it for the green pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 2,
+        "t_cap": 1.64,
+        "lat_s": 1.502,
+        "prompt_tok": 1436,
+        "cached_tok": 768,
+        "reasoning_tok": 38,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ]
+        ],
+        "note": "Tracking of the yellow cube is complete, so the next subtask is to pick and lift it safely above the hurdle bar."
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 3,
+        "t_cap": 2.74,
+        "lat_s": 2.938,
+        "prompt_tok": 1914,
+        "cached_tok": 1408,
+        "reasoning_tok": 104,
+        "n_subtasks": 6,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Grasp missed the slightly shifted yellow cube, so re-track and re-pick yellow, place it on the green pad, then track/pick red and place it on the purple pad, leaving blue untouched"
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 4,
+        "t_cap": 8.38,
+        "lat_s": 1.694,
+        "prompt_tok": 2613,
+        "cached_tok": 1792,
+        "reasoning_tok": 34,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ]
+        ],
+        "note": "Yellow cube tracking is complete, so the next step is to pick and lift the yellow cube above the hurdle bar."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 5,
+        "t_cap": 10.42,
+        "lat_s": 2.927,
+        "prompt_tok": 3051,
+        "cached_tok": 2560,
+        "reasoning_tok": 15,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Yellow cube is now held and lifted, so the next subtask is to carry it over the hurdle bar and release it on the green pad."
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 6,
+        "t_cap": 20.42,
+        "lat_s": 2.516,
+        "prompt_tok": 3523,
+        "cached_tok": 2944,
+        "reasoning_tok": 87,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The yellow cube is resting on the green pad with the gripper empty, so the place is effectively done; now track, pick, and place the red cube on the purple pad while leaving blue u"
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 7,
+        "t_cap": 24.62,
+        "lat_s": 1.733,
+        "prompt_tok": 4109,
+        "cached_tok": 3456,
+        "reasoning_tok": 71,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "Tracking of the red cube is complete, so the next subtask is to descend, grasp the red cube, and lift it above the hurdle bar before carrying it to the purple pad."
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 8,
+        "t_cap": 27.92,
+        "lat_s": 2.717,
+        "prompt_tok": 4647,
+        "cached_tok": 4096,
+        "reasoning_tok": 101,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The red grasp missed as the cube shifted toward the blue cube, so re-track and re-pick red, then carry and release it on the purple pad while leaving blue untouched."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 9,
+        "t_cap": 35.06,
+        "lat_s": 1.805,
+        "prompt_tok": 5247,
+        "cached_tok": 4608,
+        "reasoning_tok": 6,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "Red tracking is complete, so the next subtask is to descend, grasp the red cube, and lift it above the hurdle bar."
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 10,
+        "t_cap": 36.7,
+        "lat_s": 1.835,
+        "prompt_tok": 5715,
+        "cached_tok": 5120,
+        "reasoning_tok": 58,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The gripper closed on empty air beside the red cube (it sits slightly off-center from the fingers), so re-center above red, re-pick and lift it, then carry and release it on the pu"
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "scenario_name": "S2_Hurdle6Stage_Sort",
+    "mode": "A1_Serial_M2_ExpFade",
+    "success": true,
+    "exec_time_s": 25.2,
+    "cloud_freeze_s": 15.48,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 40.68,
+    "inter_stage_stall_sum_s": 13.57,
+    "cloud_calls": 9,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 494.26,
+    "switch_jerk_rms": 721.37,
+    "switch_jerk_peak": 3745.31,
+    "track_err_mean_cm": 6.22,
+    "vla_lat_mean_ms": 118.9,
+    "goal_detail": {
+      "yellow_to_green_pad": {
+        "dist_cm": 3.67,
+        "z_cm": 3.0,
+        "ok": true
+      },
+      "red_to_purple_pad": {
+        "dist_cm": 4.64,
+        "z_cm": 3.0,
+        "ok": true
+      }
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(yellow)",
+      "PICK(yellow)",
+      "PLACE(green_pad)",
+      "TRACK(red)",
+      "PICK(red)",
+      "PLACE(purple_pad)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.906,
+        "prompt_tok": 835,
+        "cached_tok": 512,
+        "reasoning_tok": 127,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ]
+        ],
+        "note": "The warm-colored brighter cube (not red) is yellow; first step is to TRACK yellow before picking it for the green pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 2,
+        "t_cap": 1.58,
+        "lat_s": 1.116,
+        "prompt_tok": 1363,
+        "cached_tok": 768,
+        "reasoning_tok": 13,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK(yellow) is complete, so the next step is to PICK the yellow cube and lift it above the hurdle."
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 3,
+        "t_cap": 11.58,
+        "lat_s": 2.351,
+        "prompt_tok": 1816,
+        "cached_tok": 1280,
+        "reasoning_tok": 194,
+        "n_subtasks": 6,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "PICK(yellow) timed out with the gripper stalled right at the yellow cube, so re-track yellow to re-center, re-attempt the pick with a longer timeout, place it on the green pad, the"
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 4,
+        "t_cap": 13.88,
+        "lat_s": 1.486,
+        "prompt_tok": 2624,
+        "cached_tok": 1792,
+        "reasoning_tok": 46,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK(yellow) re-centering is complete with the gripper hovering over the yellow cube, so the next step is to PICK yellow and lift it clear of the hurdle bar."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 5,
+        "t_cap": 15.76,
+        "lat_s": 2.149,
+        "prompt_tok": 3089,
+        "cached_tok": 2560,
+        "reasoning_tok": 51,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "PICK(yellow) succeeded with the yellow cube in the gripper, so the next step is to carry it over the hurdle bar and release it on the green pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 6,
+        "t_cap": 18.44,
+        "lat_s": 1.455,
+        "prompt_tok": 3565,
+        "cached_tok": 3072,
+        "reasoning_tok": 19,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ]
+        ],
+        "note": "The yellow cube is placed on the green pad, so the next step is to TRACK the red cube before picking it for the purple pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 7,
+        "t_cap": 20.72,
+        "lat_s": 1.554,
+        "prompt_tok": 4009,
+        "cached_tok": 3456,
+        "reasoning_tok": 6,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK(red) is complete with the gripper aligned above the red cube, so the next step is to PICK red and lift it above the hurdle bar."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 8,
+        "t_cap": 22.4,
+        "lat_s": 1.619,
+        "prompt_tok": 4447,
+        "cached_tok": 3968,
+        "reasoning_tok": 15,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "PICK(red) succeeded with the red cube held in the gripper, so the final step is to carry it over the hurdle bar and release it on the purple pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 9,
+        "t_cap": 25.2,
+        "lat_s": 1.84,
+        "prompt_tok": 4907,
+        "cached_tok": 4352,
+        "reasoning_tok": 20,
+        "n_subtasks": 0,
+        "subtasks": [],
+        "note": "The yellow cube sits on the green pad, the red cube on the purple pad, and the blue cube remains untouched behind the bar, so the entire task is complete."
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "scenario_name": "S2_Hurdle6Stage_Sort",
+    "mode": "A2_Async_NoEpochGate",
+    "success": true,
+    "exec_time_s": 25.88,
+    "cloud_freeze_s": 2.06,
+    "replan_wait_s": 1.58,
+    "total_wall_s": 27.94,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 3,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 511.01,
+    "switch_jerk_rms": 723.71,
+    "switch_jerk_peak": 3475.66,
+    "track_err_mean_cm": 5.81,
+    "vla_lat_mean_ms": 120.5,
+    "goal_detail": {
+      "yellow_to_green_pad": {
+        "dist_cm": 3.27,
+        "z_cm": 3.0,
+        "ok": true
+      },
+      "red_to_purple_pad": {
+        "dist_cm": 2.17,
+        "z_cm": 3.0,
+        "ok": true
+      }
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "TRACK(yellow)",
+      "PICK(yellow)",
+      "PLACE(green_pad)",
+      "TRACK(red)",
+      "PICK(red)",
+      "PLACE(purple_pad)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 2.057,
+        "prompt_tok": 826,
+        "cached_tok": 512,
+        "reasoning_tok": 75,
+        "n_subtasks": 6,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The warm-colored, lighter non-red cube is yellow, so track and pick yellow and place it on the green pad, then track and pick red and place it on the purple pad, leaving blue untou"
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 2,
+        "t_cap": 11.52,
+        "lat_s": 2.136,
+        "prompt_tok": 1482,
+        "cached_tok": 768,
+        "reasoning_tok": 156,
+        "n_subtasks": 6,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The yellow cube is still on the table while the gripper hovers slightly off-center behind it, so re-track yellow to recenter, retry the pick and place on the green pad, then handle"
+      }
+    ]
+  },
+  {
+    "scenario": "S2",
+    "scenario_name": "S2_Hurdle6Stage_Sort",
+    "mode": "A3_Full_DualLoop",
+    "success": true,
+    "exec_time_s": 17.24,
+    "cloud_freeze_s": 1.63,
+    "replan_wait_s": 1.4,
+    "total_wall_s": 18.87,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 5,
+    "dropped_zombie_chunks": 12,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 389.11,
+    "switch_jerk_rms": 551.05,
+    "switch_jerk_peak": 3227.73,
+    "track_err_mean_cm": 6.2,
+    "vla_lat_mean_ms": 119.4,
+    "goal_detail": {
+      "yellow_to_green_pad": {
+        "dist_cm": 5.09,
+        "z_cm": 3.0,
+        "ok": true
+      },
+      "red_to_purple_pad": {
+        "dist_cm": 1.49,
+        "z_cm": 3.0,
+        "ok": true
+      }
+    },
+    "stages_completed": [
+      "TRACK(yellow)",
+      "PICK(yellow)",
+      "PLACE(green_pad)",
+      "TRACK(red)",
+      "TRACK(red)",
+      "PICK(red)",
+      "PLACE(purple_pad)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.627,
+        "prompt_tok": 826,
+        "cached_tok": 512,
+        "reasoning_tok": 80,
+        "n_subtasks": 6,
+        "subtasks": [
+          [
+            "TRACK",
+            "yellow",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "yellow",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ],
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Yellow is the warm-colored non-red cube, so pick it after tracking and place on green pad, then track/pick red and place on purple pad, leaving blue untouched."
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 2,
+        "t_cap": 9.84,
+        "lat_s": 1.988,
+        "prompt_tok": 1559,
+        "cached_tok": 768,
+        "reasoning_tok": 169,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "purple_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Yellow is correctly placed on the green pad; the red grasp came up empty so the red cube is still loose behind the bar near the blue cube, thus re-track red, pick it, and place it "
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "scenario_name": "S3_Perturb_Recovery_Straggler",
+    "mode": "A0_Serial_M1_Sync",
+    "success": false,
+    "exec_time_s": 31.0,
+    "cloud_freeze_s": 8.83,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 39.83,
+    "inter_stage_stall_sum_s": 7.01,
+    "cloud_calls": 5,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 0,
+    "joint_jerk_rms": 602.08,
+    "switch_jerk_rms": 1015.5,
+    "switch_jerk_peak": 4128.47,
+    "track_err_mean_cm": 6.86,
+    "vla_lat_mean_ms": 131.9,
+    "goal_detail": {
+      "red_to_green_pad": {
+        "dist_cm": 32.06,
+        "z_cm": 2.4,
+        "ok": false
+      },
+      "perturbed": false,
+      "recovered": false
+    },
+    "stages_completed": [
+      "TRACK(red)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.822,
+        "prompt_tok": 783,
+        "cached_tok": 384,
+        "reasoning_tok": 70,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ]
+        ],
+        "note": "Nothing completed yet, so begin by tracking the red cube for 0.8s to center above it before picking and placing on the green pad."
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 2,
+        "t_cap": 8.0,
+        "lat_s": 2.12,
+        "prompt_tok": 1245,
+        "cached_tok": 768,
+        "reasoning_tok": 67,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.2"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Red cube remains stationary on the right of the hurdle and the arm is near it, so retry TRACK red with a longer timeout and then proceed with PICK red and PLACE on green_pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 3,
+        "t_cap": 11.44,
+        "lat_s": 1.348,
+        "prompt_tok": 1744,
+        "cached_tok": 1152,
+        "reasoning_tok": 17,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK red is complete and the red cube is stationary beneath the gripper, so proceed to PICK red."
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 4,
+        "t_cap": 23.44,
+        "lat_s": 2.026,
+        "prompt_tok": 2146,
+        "cached_tok": 1664,
+        "reasoning_tok": 141,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:1.2"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The gripper drifted low near the blue cube after the PICK timeout (red/yellow are occluded behind the arm), so re-track red to re-center above it, then pick red and place it on the"
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 5,
+        "t_cap": 26.64,
+        "lat_s": 1.514,
+        "prompt_tok": 2734,
+        "cached_tok": 2048,
+        "reasoning_tok": 34,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK red is complete and the gripper is centered above the red cube, so the next subtask is PICK red."
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "scenario_name": "S3_Perturb_Recovery_Straggler",
+    "mode": "A1_Serial_M2_ExpFade",
+    "success": true,
+    "exec_time_s": 10.62,
+    "cloud_freeze_s": 10.83,
+    "replan_wait_s": 0.0,
+    "total_wall_s": 21.45,
+    "inter_stage_stall_sum_s": 9.18,
+    "cloud_calls": 7,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 1,
+    "joint_jerk_rms": 419.74,
+    "switch_jerk_rms": 737.2,
+    "switch_jerk_peak": 4153.27,
+    "track_err_mean_cm": 7.27,
+    "vla_lat_mean_ms": 118.1,
+    "goal_detail": {
+      "red_to_green_pad": {
+        "dist_cm": 2.91,
+        "z_cm": 3.0,
+        "ok": true
+      },
+      "perturbed": true,
+      "recovered": false
+    },
+    "stages_completed": [
+      "TRACK(red)",
+      "TRACK(red)",
+      "PICK(red)",
+      "PLACE(green_pad)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "serial_next",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.656,
+        "prompt_tok": 783,
+        "cached_tok": 384,
+        "reasoning_tok": 108,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ]
+        ],
+        "note": "Red cube is visible on the right of the hurdle bar; first step is to track and center above it before picking."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 2,
+        "t_cap": 1.52,
+        "lat_s": 1.232,
+        "prompt_tok": 1242,
+        "cached_tok": 768,
+        "reasoning_tok": 21,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "TRACK(red) is complete and the gripper is centered above the red cube, so the next step is to descend, grasp, and lift it clear of the hurdle bar."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 3,
+        "t_cap": 3.26,
+        "lat_s": 1.181,
+        "prompt_tok": 1629,
+        "cached_tok": 1152,
+        "reasoning_tok": 20,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The gripper is holding the lifted red cube, so the next step is to carry it over the hurdle bar and release it on the green pad."
+      },
+      {
+        "tag": "replan:SLIP",
+        "epoch": 4,
+        "t_cap": 3.94,
+        "lat_s": 2.403,
+        "prompt_tok": 2049,
+        "cached_tok": 1536,
+        "reasoning_tok": 188,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Red cube slipped during the carry and now rests back on the right side of the table (below/right of the blue cube), so re-track it, re-grasp and lift, then carry it over the bar an"
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 5,
+        "t_cap": 6.2,
+        "lat_s": 1.397,
+        "prompt_tok": 2694,
+        "cached_tok": 2048,
+        "reasoning_tok": 25,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ]
+        ],
+        "note": "Red cube re-tracked and centered under the gripper; descend, grasp, and lift it clear of the hurdle bar."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 6,
+        "t_cap": 7.74,
+        "lat_s": 1.389,
+        "prompt_tok": 3078,
+        "cached_tok": 2688,
+        "reasoning_tok": 21,
+        "n_subtasks": 1,
+        "subtasks": [
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The red cube is grasped and being lifted above the table, so carry it over the hurdle bar and release it onto the green pad."
+      },
+      {
+        "tag": "serial_next",
+        "epoch": 7,
+        "t_cap": 10.62,
+        "lat_s": 1.573,
+        "prompt_tok": 3469,
+        "cached_tok": 3072,
+        "reasoning_tok": 23,
+        "n_subtasks": 0,
+        "subtasks": [],
+        "note": "Red cube is resting on the green pad with the gripper withdrawn and blue/yellow cubes untouched, so the task is complete."
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "scenario_name": "S3_Perturb_Recovery_Straggler",
+    "mode": "A2_Async_NoEpochGate",
+    "success": false,
+    "exec_time_s": 31.0,
+    "cloud_freeze_s": 1.64,
+    "replan_wait_s": 2.74,
+    "total_wall_s": 32.64,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 3,
+    "dropped_zombie_chunks": 0,
+    "dropped_stale_plans": 1,
+    "joint_jerk_rms": 494.08,
+    "switch_jerk_rms": 675.51,
+    "switch_jerk_peak": 3210.25,
+    "track_err_mean_cm": 6.78,
+    "vla_lat_mean_ms": 120.2,
+    "goal_detail": {
+      "red_to_green_pad": {
+        "dist_cm": 40.8,
+        "z_cm": 2.4,
+        "ok": false
+      },
+      "perturbed": true,
+      "recovered": true
+    },
+    "stages_completed": [
+      "TRACK(red)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.638,
+        "prompt_tok": 774,
+        "cached_tok": 384,
+        "reasoning_tok": 47,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Track the red cube on the right for 0.8s, pick it up while clearing the hurdle, then carry and release it onto the green pad on the left, leaving blue and yellow untouched."
+      },
+      {
+        "tag": "replan:SLIP",
+        "epoch": 2,
+        "t_cap": 3.96,
+        "lat_s": 3.934,
+        "prompt_tok": 1270,
+        "cached_tok": 768,
+        "reasoning_tok": 269,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Red cube slipped during the place attempt and now rests on the right side of the hurdle bar (near the blue cube); re-track it, re-pick it with a secure grasp, and carry it over the"
+      }
+    ]
+  },
+  {
+    "scenario": "S3",
+    "scenario_name": "S3_Perturb_Recovery_Straggler",
+    "mode": "A3_Full_DualLoop",
+    "success": false,
+    "exec_time_s": 31.0,
+    "cloud_freeze_s": 1.41,
+    "replan_wait_s": 6.9,
+    "total_wall_s": 32.41,
+    "inter_stage_stall_sum_s": 0.0,
+    "cloud_calls": 6,
+    "dropped_zombie_chunks": 12,
+    "dropped_stale_plans": 1,
+    "joint_jerk_rms": 527.25,
+    "switch_jerk_rms": 394.7,
+    "switch_jerk_peak": 1401.0,
+    "track_err_mean_cm": 7.7,
+    "vla_lat_mean_ms": 120.3,
+    "goal_detail": {
+      "red_to_green_pad": {
+        "dist_cm": 41.98,
+        "z_cm": 2.4,
+        "ok": false
+      },
+      "perturbed": true,
+      "recovered": true
+    },
+    "stages_completed": [
+      "TRACK(red)",
+      "TRACK(red)",
+      "TRACK(red)",
+      "TRACK(red)",
+      "TRACK(red)"
+    ],
+    "cloud_logs": [
+      {
+        "tag": "init_plan",
+        "epoch": 1,
+        "t_cap": 0.0,
+        "lat_s": 1.407,
+        "prompt_tok": 774,
+        "cached_tok": 384,
+        "reasoning_tok": 32,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Red cube is visible on the right of the hurdle bar and the green pad is the upper-left destination; track, pick, then carry over and release on the green pad, leaving blue and yell"
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 2,
+        "t_cap": 3.1,
+        "lat_s": 2.217,
+        "prompt_tok": 1281,
+        "cached_tok": 768,
+        "reasoning_tok": 47,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Gripper closed empty above the red cube; red cube remains on the right side by the hurdle, so re-center with TRACK red, re-attempt PICK red, then PLACE on green_pad."
+      },
+      {
+        "tag": "replan:SLIP",
+        "epoch": 3,
+        "t_cap": 8.96,
+        "lat_s": 2.551,
+        "prompt_tok": 1811,
+        "cached_tok": 1280,
+        "reasoning_tok": 106,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "The red cube slipped and now rests on the right side near the blue and yellow cubes; re-track its new position, re-pick it, then carry over the hurdle and release on the green pad."
+      },
+      {
+        "tag": "replan:GRIP_EMPTY",
+        "epoch": 4,
+        "t_cap": 13.74,
+        "lat_s": 2.989,
+        "prompt_tok": 2402,
+        "cached_tok": 1792,
+        "reasoning_tok": 100,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Gripper closed empty beside the red cube on the right; re-center above the red cube with a short track, grasp and lift it, then carry over the hurdle and release on the green pad."
+      },
+      {
+        "tag": "replan:TIMEOUT",
+        "epoch": 5,
+        "t_cap": 27.46,
+        "lat_s": 2.085,
+        "prompt_tok": 2991,
+        "cached_tok": 2304,
+        "reasoning_tok": 76,
+        "n_subtasks": 3,
+        "subtasks": [
+          [
+            "TRACK",
+            "red",
+            "track_lock:0.8"
+          ],
+          [
+            "PICK",
+            "red",
+            "holding_lifted"
+          ],
+          [
+            "PLACE",
+            "green_pad",
+            "placed_released"
+          ]
+        ],
+        "note": "Gripper hovered above the right-side cluster and timed out without grasping; the red cube is still on the table below-right of the yellow cube, so re-track red with a short lock, r"
+      }
+    ]
+  }
+]

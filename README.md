@@ -2,7 +2,7 @@
 
 面向高延迟视觉-语言-动作策略（VLA / VLM / 云端 API）的**多路时间交织（Temporal Interleaving）与指数衰减融合（ExpFade）**闭环控制架构，重点解决大延迟策略在**动态移动目标追踪**中的频率瓶颈、相位滞后与机械抖动问题。
 
-在 `4 × RTX 4090 + Isaac Sim (Franka 7-DoF)` 上用 `π0.5 (pi05_droid 3.3B)` 实测：相比默认的同步 Action Chunking（`1.5 Hz`、`12.70 cm` 误差、`0/6` 阶跃锁止），4 卡时间交织将有效控制频提升至 **`33.3–35.1 Hz`**，动态追踪误差压缩至 **`8.35 cm`（`-34.3%`）**；配合 **`ExpFade` 时间衰减融合**后，在保持追踪精度优于单卡异步（`9.19 vs 9.69 cm`）的前提下，将重规划跳变砍掉 **`-86%`**、关节 RMS Jerk 砍掉 **`-52%`**。同一套调度架构进一步扩展到了双 PCIe 4090 本地 VLM（`Fast-RUA-4B/9B`）与云端多模态 API（`deepseek-flash` ）。
+在 `4 × RTX 4090 + Isaac Sim (Franka 7-DoF)` 上用 `π0.5 (pi05_droid 3.3B)` 实测：相比默认的同步 Action Chunking（`1.5 Hz`、`12.70 cm` 误差、`0/6` 阶跃锁止），4 卡时间交织将有效控制频提升至 **`33.3–35.1 Hz`**，动态追踪误差压缩至 **`8.35 cm`（`-34.3%`）**；配合 **`ExpFade` 时间衰减融合**后，在保持追踪精度优于单卡异步（`9.19 vs 9.69 cm`）的前提下，将重规划跳变砍掉 **`-86%`**、关节 RMS Jerk 砍掉 **`-52%`**。同一套调度架构进一步扩展到了双 PCIe 4090 本地 VLM（`Fast-RUA-4B/9B`）、云端多模态 API（`deepseek-flash`），以及**云端 API 规划 + 本地交织 VLA 异步双环**（`S2` 越障 6 阶段分拣 `40.68 → 18.87 s`，`-53.6%`，跨阶段切换 Jerk 相对无门控降 `-33.0%`）。
 
 ---
 
@@ -197,31 +197,61 @@ e_{\mathrm{ss}} = \sqrt{\left(\frac{\bar{v}}{K_p}\,e^{K_p L_{\mathrm{eff}}} + \b
 
 ---
 
-## 5. 目录结构与快速复现
+## 5. 架构演进：云端 API 规划 + 本地交织 VLA 双环（System-2 / System-1）
+
+针对长程多阶段任务与 OOD 隐式语义指令，将多路时间交织作为底层 `L1` 快环，接入云端 `deepseek-flash`（`Think-low`）作为 `L2` 慢环，在 `2 × RTX 4090 + Isaac Sim 6.2` 上实现了完整的**云边异步双环闭环**（代码在 [`src/hierarchical/`](src/hierarchical/)，详细设计与公式见 [`docs/hierarchical_dual_system.md`](docs/hierarchical_dual_system.md)）：
+
+- **窄接口 + 纯 RGB 2D 视觉提示**：云端只看原始无标注外部 RGB 图，一次输出整段带 `plan_epoch` 的规范 JSON 子任务序列（`TRACK / PICK / PLACE`）；本地 `VisualPromptTracker` 仅在 `224×224` 像素空间叠青色准星环（`< 0.3 ms/帧`），**不向任何一层传递 3D 坐标或距离真值**。
+- **`0 ms` 推测推进 + 双层单调 Epoch 门控**：`50 Hz` `SkillMonitor` 在本地判定子任务完成并立即切换，消除串行阻塞式的阶段间云端停等；`AtomicBlackboard` 拦截晚到过期计划（`dropped_stale_plans`），`EpochExpFadeBlender` 丢弃在飞的上一阶段僵尸块，并以指数速度阻尼（`τ_damp = 40 ms`）+ `60 ms` 线性淡入平滑跨阶段切换。
+- **多轮重规划 KV 缓存复用**：延续 `[Thinking]` 打包正文策略，在连续异常重规划中 KV Prefix Cache 命中率从 `49.3%` 爬升至 **`77.0%`**，单次重规划稳定在 `2.0–3.0 s`。
+
+在 `310` 条 PhysX 验证的 3 技能演示（`13,182` 帧）上联合微调 `pi05_droid` LoRA（`800` 步，`loss: 1.8501 → 0.0180`，实测含通信 `118.9–120.4 ms`），在 **3 个复杂场景**（`S1` 三块动态切换、`S2` `8 cm` 越障 6 阶段分拣、`S3` 空中 `12.2 cm` 滑落扰动 + `+4.5 s` 滞后错误计划包）上完成 12 局 4 组无挑拣消融：
+
+![Hierarchical Dual-Loop Ablation](assets/figures/hierarchical_dual_loop_ablation.png)
+
+![S2 Hurdle Sort Side-by-Side Preview](assets/figures/hierarchical_s2_preview.png)
+
+| 模式 | 通过数 | `S1` 挂钟时间 | `S2` 挂钟时间 | `S3` 挂钟时间 | 三场景均时间 | 均阶段间阻塞 | 均切换 Jerk RMS（300 ms） | 累计僵尸块丢弃 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `A0_Serial_M1_Sync`（串行+同步） | `1/3` | `13.25 s` (P) | `58.21 s` (F) | `39.83 s` (F) | `37.10 s` | `10.75 s` | `715.1` | `0` |
+| `A1_Serial_M2_ExpFade`（串行+交织） | **`3/3`** | `10.78 s` (P) | `40.68 s` (P) | **`21.45 s` (P)** | `24.30 s` | `9.11 s` | `573.8` | `0` |
+| `A2_Async_NoEpochGate`（异步无门控） | `2/3` | `6.59 s` (P) | `27.94 s` (P) | `32.64 s` (F) | `22.39 s` | **`0.00 s`** | `645.5` | `0` |
+| **`A3_Full_DualLoop`（完整双环）** | `2/3` | **`6.49 s` (P)** | **`18.87 s` (P)** | `32.41 s` (F) | **`19.26 s`** | **`0.00 s`** | **`432.2` (-33.0% vs A2)** | **`28`** |
+
+- `S2` 6 阶段越障分拣中，`A3` 仅用 **`18.87 s`** 全部完成（黄→绿垫 `5.09 cm`、红→紫垫 `1.49 cm`），比串行 `A1`（`40.68 s`）快 **`-53.6%`**，中途一次 `PICK(red)` 空抓后云端 `1.99 s` 局部重规划直接跳过已放好的黄块。
+- 若只开异步推进而不加 `EpochExpFade` 门控（`A2`），`S1` 切换 Jerk RMS 会从 `262.9` 暴涨到 `537.2`；`A3` 在全部三个场景上相对 `A2` 分别降 **`-34.7% / -23.9% / -41.6%`**，三场景均值比串行 `A1` 还低 `24.7%`。
+- 诚实记录局限：`S3` 中 `A3` 虽完整跑通了 `0.20 s` 滑落检测、`77.0%` KV 缓存重规划与滞后旧 `epoch` 包拦截（`dropped_stale_plans=1`），但二次复抓受限于 100 条演示 LoRA `PICK` 的单次随机性而超时；`A2` 在 `S3` 另触发一次云端空 JSON 回复未重试。完整分析与 3 段挂钟同步实录视频见 [`docs/hierarchical_dual_system.md`](docs/hierarchical_dual_system.md) 与 [`assets/demos/`](assets/demos/)（`07_hierarchical_s2_hurdle6stage.mp4`、`08_hierarchical_s1_dynamic_switch.mp4`、`09_hierarchical_s3_perturb_recovery.mp4`）。
+
+---
+
+## 6. 目录结构与快速复现
 
 ```text
 .
 ├── src/
-│   ├── scheduler/                   # 核心调度与融合库（ExpFadeBlender, MonotonicGate, CloudInterleaveScheduler）
+│   ├── scheduler/                   # 核心调度与融合库（ExpFadeBlender, EpochExpFadeBlender, MonotonicGate, CloudInterleaveScheduler）
+│   ├── hierarchical/                # 云边异步双环（CloudPlanner, AtomicBlackboard, SkillMonitor, VisualPromptTracker, eval_hierarchical_benchmark）
 │   ├── vla_isaac/                   # π0.5 算力剖析、4×4090 多卡交织与 Isaac Sim 越障/动态追踪脚本
 │   ├── vlm_dual4090/                # 双 4090 vLLM 压测脚本（M=1 vs TP=2 vs M=2 交织）
 │   └── libero_closed_loop/          # LIBERO-PRO 动态思考路由（v2/v3）与细化机械臂提示词
 ├── scripts/
 │   ├── plot_architecture_diagram.py # 复现架构图 + 交织甘特图 + 理论误差校验曲线
-│   └── plot_deepseek_interleaving.py# 复现云端交织与乱序矫正三联图
-├── results/                         # 全部原始 JSON 数据（VLA 追踪/速度扫描、双 4090、DeepSeek 实盘 trace、84 局 LIBERO）
-├── docs/                            # 底层实验记录（docs/vla_4gpu_tracking.md, docs/libero_vlm_ablation.md）
+│   ├── plot_deepseek_interleaving.py# 复现云端交织与乱序矫正三联图
+│   └── plot_hierarchical_ablation.py# 复现云边双环 4 组消融三联图
+├── results/                         # 全部原始 JSON 数据（VLA 追踪/速度扫描、双 4090、DeepSeek 实盘 trace、84 局 LIBERO、12 局双环消融）
+├── docs/                            # 底层实验记录（vla_4gpu_tracking.md, libero_vlm_ablation.md, hierarchical_dual_system.md）
 └── assets/
     ├── figures/                     # 实验与架构 PNG 图表
-    └── demos/                       # 6 段实录 MP4 对比视频 + 浏览器 60fps 轨迹播放器 (trajectory_player.html)
+    └── demos/                       # 9 段实录 MP4 对比视频 + 浏览器 60fps 轨迹播放器 (trajectory_player.html)
 ```
 
 ```bash
 pip install -r requirements.txt
 
-# 1. 重绘架构图与理论误差校验图 / 云端交织图
+# 1. 重绘架构图、云端交织图与双环消融三联图
 python scripts/plot_architecture_diagram.py
 python scripts/plot_deepseek_interleaving.py
+python scripts/plot_hierarchical_ablation.py
 
 # 2. 验证 ExpFadeBlender 与 MonotonicGate 核心控制逻辑
 PYTHONPATH=src python -c "

@@ -31,17 +31,24 @@ class ActionChunk:
     dt_action: float          # Action step interval inside chunk (seconds)
     actions: Sequence[Sequence[float]]  # Shape [H, D]
     t_infer: float = 0.0      # Measured inference duration (seconds)
+    plan_epoch: int = 0       # Optional System-2 plan version for hierarchical gating
+    subtask_id: int = 0       # Optional subtask index within plan_epoch
 
     def sample_at(self, t_now: float, delay_aligned: bool = True) -> Optional[List[float]]:
-        """Query the action vector corresponding to wall-clock time t_now."""
-        if not self.actions:
+        """Query the linearly interpolated action vector at wall-clock time t_now."""
+        if self.actions is None or len(self.actions) == 0:
             return None
         ref_t = self.t_capture if delay_aligned else self.t_arrive
         elapsed = max(0.0, t_now - ref_t)
-        idx = int(round(elapsed / self.dt_action))
-        if idx >= len(self.actions):
+        f = elapsed / self.dt_action
+        n = len(self.actions)
+        if f >= n:
             return None
-        return list(self.actions[idx])
+        i0 = min(int(math.floor(f)), n - 1)
+        i1 = min(i0 + 1, n - 1)
+        alpha = f - i0
+        a0, a1 = self.actions[i0], self.actions[i1]
+        return [(1.0 - alpha) * float(a0[j]) + alpha * float(a1[j]) for j in range(len(a0))]
 
 
 class ExpFadeBlender:
@@ -108,3 +115,109 @@ class ExpFadeBlender:
             for j in range(dim):
                 out[j] += scale * act[j]
         return out
+
+
+class EpochExpFadeBlender(ExpFadeBlender):
+    """ExpFadeBlender extended with (plan_epoch, subtask_id) zombie-chunk gating
+    and exponential velocity damping across stage transitions.
+
+    When System-2 publishes a new plan_epoch or SkillMonitor speculatively advances
+    subtask_id, in-flight chunks from the previous stage may still arrive for up to
+    T_inf seconds. With enable_epoch_gate=True, those zombie chunks are dropped and
+    the arm smoothly damps its last velocity until the first new-stage chunk arrives.
+    """
+
+    def __init__(
+        self,
+        t_inf_nominal: float = 0.12,
+        tau_decay: float = 0.04,
+        fade_in_s: float = 0.03,
+        cross_stage_fade_s: float = 0.06,
+        tau_damp: float = 0.04,
+        max_slots: int = 4,
+        enable_epoch_gate: bool = True,
+        delay_aligned: bool = True,
+    ) -> None:
+        super().__init__(
+            t_inf_nominal=t_inf_nominal,
+            tau_decay=tau_decay,
+            fade_in_s=fade_in_s,
+            max_slots=max_slots,
+            monotonic_gate=True,
+            delay_aligned=delay_aligned,
+        )
+        self.cross_stage_fade_s = max(0.0, cross_stage_fade_s)
+        self.tau_damp = max(1e-3, tau_damp)
+        self.enable_epoch_gate = enable_epoch_gate
+
+        self.cur_epoch: int = 0
+        self.cur_subtask_id: int = 0
+        self.dropped_zombie: int = 0
+        self._switch_t: Optional[float] = None
+        self._switch_vel: Optional[List[float]] = None
+        self._fade_start_t: Optional[float] = None
+        self._fade_base_vel: Optional[List[float]] = None
+        self._awaiting_new_stage: bool = False
+
+    def set_active_stage(
+        self,
+        plan_epoch: int,
+        subtask_id: int,
+        t_now: float,
+        last_action: Optional[Sequence[float]] = None,
+    ) -> None:
+        if (plan_epoch, subtask_id) == (self.cur_epoch, self.cur_subtask_id):
+            return
+        self.cur_epoch = plan_epoch
+        self.cur_subtask_id = subtask_id
+        if self.enable_epoch_gate:
+            self._max_seq = -1
+            self._slots.clear()
+            self._switch_t = t_now
+            self._switch_vel = list(last_action) if last_action is not None else None
+            self._fade_start_t = None
+            self._fade_base_vel = None
+            self._awaiting_new_stage = True
+
+    def push(self, chunk: ActionChunk) -> bool:
+        if self.enable_epoch_gate and (chunk.plan_epoch, chunk.subtask_id) < (self.cur_epoch, self.cur_subtask_id):
+            self.dropped_zombie += 1
+            return False
+        accepted = super().push(chunk)
+        if accepted and self._awaiting_new_stage and (chunk.plan_epoch, chunk.subtask_id) == (self.cur_epoch, self.cur_subtask_id):
+            if self._switch_vel is not None and self._switch_t is not None:
+                dt_sw = max(0.0, chunk.t_arrive - self._switch_t)
+                decay = math.exp(-dt_sw / self.tau_damp)
+                self._fade_base_vel = [v * decay for v in self._switch_vel]
+                self._fade_start_t = chunk.t_arrive
+            self._awaiting_new_stage = False
+        return accepted
+
+    def query(self, t_now: float, gripper_dim: Optional[int] = None) -> Optional[List[float]]:
+        if self.enable_epoch_gate and self._awaiting_new_stage:
+            if self._switch_vel is None or self._switch_t is None:
+                return None
+            dt = max(0.0, t_now - self._switch_t)
+            decay = math.exp(-dt / self.tau_damp)
+            damped = [v * decay for v in self._switch_vel]
+            if gripper_dim is not None and 0 <= gripper_dim < len(damped):
+                damped[gripper_dim] = self._switch_vel[gripper_dim]
+            return damped
+
+        act = super().query(t_now)
+        if act is not None and self.enable_epoch_gate and self._fade_start_t is not None and self._fade_base_vel is not None:
+            dt_f = max(0.0, t_now - self._fade_start_t)
+            if dt_f < self.cross_stage_fade_s and self.cross_stage_fade_s > 0.0:
+                alpha = dt_f / self.cross_stage_fade_s
+                blended = [
+                    alpha * act[j] + (1.0 - alpha) * self._fade_base_vel[j]
+                    for j in range(len(act))
+                ]
+                if gripper_dim is not None and 0 <= gripper_dim < len(blended):
+                    blended[gripper_dim] = act[gripper_dim]
+                return blended
+            self._fade_start_t = None
+            self._fade_base_vel = None
+            self._switch_t = None
+            self._switch_vel = None
+        return act
