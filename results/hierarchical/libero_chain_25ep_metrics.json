@@ -1,0 +1,2033 @@
+{
+  "libero10": [],
+  "chain": [
+    {
+      "track": "chain",
+      "scenario": "L1",
+      "scenario_name": "L1_Kitchen_4Task_Prep",
+      "mode": "B0_Flat_Pi05",
+      "success": false,
+      "subgoals_done": 0,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "G7": false,
+        "G2": false,
+        "G6": false,
+        "G5": false
+      },
+      "steps": 1000,
+      "exec_time_s": 50.0,
+      "cloud_freeze_s": 0.0,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 50.0,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 0,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 133.73,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": 80.7,
+      "stage_done_log": [],
+      "cloud_logs": []
+    },
+    {
+      "track": "chain",
+      "scenario": "L1",
+      "scenario_name": "L1_Kitchen_4Task_Prep",
+      "mode": "A0_Serial_M1_Sync",
+      "success": true,
+      "subgoals_done": 4,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G6": true,
+        "G5": true
+      },
+      "steps": 753,
+      "exec_time_s": 37.65,
+      "cloud_freeze_s": 8.06,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 45.71,
+      "inter_stage_stall_sum_s": 6.56,
+      "cloud_calls": 5,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 235.56,
+      "switch_jerk_rms": 180.4,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 90.2,
+      "stage_done_log": [
+        [
+          6.0,
+          "G7"
+        ],
+        [
+          15.55,
+          "G2"
+        ],
+        [
+          28.15,
+          "G6"
+        ],
+        [
+          37.6,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.5,
+          "attempt": 1,
+          "prompt_tok": 615,
+          "cached_tok": 256,
+          "reasoning_tok": 67,
+          "skills": [
+            "G7"
+          ],
+          "note": "First, turn on the flat stove burner using the stove switch."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 6.0,
+          "lat_s": 1.395,
+          "attempt": 1,
+          "prompt_tok": 988,
+          "cached_tok": 512,
+          "reasoning_tok": 96,
+          "skills": [
+            "G2"
+          ],
+          "note": "Stove burner is now glowing red; next put the wine bottle on top of the cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 15.55,
+          "lat_s": 1.731,
+          "attempt": 1,
+          "prompt_tok": 1399,
+          "cached_tok": 896,
+          "reasoning_tok": 130,
+          "skills": [
+            "G6"
+          ],
+          "note": "Wine bottle is on the cabinet; next put the cream cheese in the bowl."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 4,
+          "t_cap": 28.15,
+          "lat_s": 1.399,
+          "attempt": 1,
+          "prompt_tok": 1846,
+          "cached_tok": 1280,
+          "reasoning_tok": 49,
+          "skills": [
+            "G5"
+          ],
+          "note": "Cream cheese is in the bowl; finally push the plate to the front of the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 5,
+          "t_cap": 37.6,
+          "lat_s": 2.038,
+          "attempt": 1,
+          "prompt_tok": 2216,
+          "cached_tok": 1792,
+          "reasoning_tok": 35,
+          "skills": [],
+          "note": "All goals are done: stove on, wine bottle on cabinet, cream cheese in bowl, plate pushed to stove front."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L1",
+      "scenario_name": "L1_Kitchen_4Task_Prep",
+      "mode": "A1_Serial_M2_ExpFade",
+      "success": false,
+      "subgoals_done": 1,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": false,
+        "G6": false,
+        "G5": false
+      },
+      "steps": 1000,
+      "exec_time_s": 50.0,
+      "cloud_freeze_s": 6.38,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 56.38,
+      "inter_stage_stall_sum_s": 4.97,
+      "cloud_calls": 4,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 106.5,
+      "switch_jerk_rms": 220.98,
+      "switch_jerk_peak": 437.06,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          5.95,
+          "G7"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.409,
+          "attempt": 1,
+          "prompt_tok": 615,
+          "cached_tok": 256,
+          "reasoning_tok": 103,
+          "skills": [
+            "G7"
+          ],
+          "note": "First switch on the flat stove burner before moving the other objects."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 5.95,
+          "lat_s": 1.664,
+          "attempt": 1,
+          "prompt_tok": 1024,
+          "cached_tok": 512,
+          "reasoning_tok": 54,
+          "skills": [
+            "G2"
+          ],
+          "note": "The stove is on, so next lift the wine bottle onto the top of the wooden cabinet."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 3,
+          "t_cap": 24.2,
+          "lat_s": 1.639,
+          "attempt": 1,
+          "prompt_tok": 1412,
+          "cached_tok": 896,
+          "reasoning_tok": 43,
+          "skills": [
+            "G2"
+          ],
+          "note": "The wine bottle is in the gripper near the cabinet top but not yet placed, so retry lifting it onto the cabinet."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 4,
+          "t_cap": 42.05,
+          "lat_s": 1.671,
+          "attempt": 1,
+          "prompt_tok": 1796,
+          "cached_tok": 1408,
+          "reasoning_tok": 58,
+          "skills": [
+            "G2"
+          ],
+          "note": "The wine bottle fell back onto the table instead of resting on the cabinet top, so retry G2."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L1",
+      "scenario_name": "L1_Kitchen_4Task_Prep",
+      "mode": "A2_Async_NoEpochGate",
+      "success": true,
+      "subgoals_done": 4,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G6": true,
+        "G5": true
+      },
+      "steps": 625,
+      "exec_time_s": 31.25,
+      "cloud_freeze_s": 1.65,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 32.9,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 1,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 93.29,
+      "switch_jerk_rms": 177.32,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          4.3,
+          "G7"
+        ],
+        [
+          11.9,
+          "G2"
+        ],
+        [
+          19.65,
+          "G6"
+        ],
+        [
+          31.2,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.652,
+          "attempt": 1,
+          "prompt_tok": 619,
+          "cached_tok": 256,
+          "reasoning_tok": 195,
+          "skills": [
+            "G7",
+            "G2",
+            "G6",
+            "G5"
+          ],
+          "note": "Turn on the stove, place the wine bottle on the cabinet, put the cream cheese in the bowl, and push the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L1",
+      "scenario_name": "L1_Kitchen_4Task_Prep",
+      "mode": "A3_Full_DualLoop",
+      "success": true,
+      "subgoals_done": 4,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G6": true,
+        "G5": true
+      },
+      "steps": 694,
+      "exec_time_s": 34.7,
+      "cloud_freeze_s": 2.35,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 37.05,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 1,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 6,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 93.51,
+      "switch_jerk_rms": 176.83,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          4.35,
+          "G7"
+        ],
+        [
+          12.65,
+          "G2"
+        ],
+        [
+          23.3,
+          "G6"
+        ],
+        [
+          34.65,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 2.352,
+          "attempt": 1,
+          "prompt_tok": 619,
+          "cached_tok": 256,
+          "reasoning_tok": 96,
+          "skills": [
+            "G7",
+            "G2",
+            "G6",
+            "G5"
+          ],
+          "note": "Turn on the stove, place the wine bottle on the cabinet, put the cream cheese in the bowl, and push the plate to the stove front."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L2",
+      "scenario_name": "L2_Kitchen_4Task_Drawer",
+      "mode": "B0_Flat_Pi05",
+      "success": false,
+      "subgoals_done": 1,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "G3": true,
+        "G2": false,
+        "G7": false,
+        "G5": false
+      },
+      "steps": 1150,
+      "exec_time_s": 57.5,
+      "cloud_freeze_s": 0.0,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 57.5,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 0,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 190.39,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": 81.0,
+      "stage_done_log": [],
+      "cloud_logs": []
+    },
+    {
+      "track": "chain",
+      "scenario": "L2",
+      "scenario_name": "L2_Kitchen_4Task_Drawer",
+      "mode": "A0_Serial_M1_Sync",
+      "success": false,
+      "subgoals_done": 3,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G3",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G3": true,
+        "G2": true,
+        "G7": true,
+        "G5": false
+      },
+      "steps": 1150,
+      "exec_time_s": 57.5,
+      "cloud_freeze_s": 9.08,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 66.58,
+      "inter_stage_stall_sum_s": 6.75,
+      "cloud_calls": 5,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 203.31,
+      "switch_jerk_rms": 171.2,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 90.6,
+      "stage_done_log": [
+        [
+          13.2,
+          "G3"
+        ],
+        [
+          23.8,
+          "G2"
+        ],
+        [
+          32.15,
+          "G7"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 2.327,
+          "attempt": 1,
+          "prompt_tok": 624,
+          "cached_tok": 128,
+          "reasoning_tok": 136,
+          "skills": [
+            "G3"
+          ],
+          "note": "Start by opening the top drawer and placing the bowl inside."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 13.2,
+          "lat_s": 1.251,
+          "attempt": 1,
+          "prompt_tok": 1073,
+          "cached_tok": 512,
+          "reasoning_tok": 71,
+          "skills": [
+            "G2"
+          ],
+          "note": "Next lift the wine bottle onto top of the wooden cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 23.8,
+          "lat_s": 1.53,
+          "attempt": 1,
+          "prompt_tok": 1460,
+          "cached_tok": 1024,
+          "reasoning_tok": 39,
+          "skills": [
+            "G7"
+          ],
+          "note": "Next power on the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 4,
+          "t_cap": 32.15,
+          "lat_s": 2.038,
+          "attempt": 1,
+          "prompt_tok": 1812,
+          "cached_tok": 1408,
+          "reasoning_tok": 42,
+          "skills": [
+            "G5"
+          ],
+          "note": "Finally slide the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 5,
+          "t_cap": 50.4,
+          "lat_s": 1.934,
+          "attempt": 1,
+          "prompt_tok": 2194,
+          "cached_tok": 1792,
+          "reasoning_tok": 157,
+          "skills": [
+            "G5"
+          ],
+          "note": "Retry sliding the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L2",
+      "scenario_name": "L2_Kitchen_4Task_Drawer",
+      "mode": "A1_Serial_M2_ExpFade",
+      "success": false,
+      "subgoals_done": 2,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G3"
+      ],
+      "subgoal_detail": {
+        "G3": true,
+        "G2": true,
+        "G7": false,
+        "G5": false
+      },
+      "steps": 1150,
+      "exec_time_s": 57.5,
+      "cloud_freeze_s": 10.34,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 67.84,
+      "inter_stage_stall_sum_s": 8.12,
+      "cloud_calls": 5,
+      "cloud_retries": 1,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 167.76,
+      "switch_jerk_rms": 194.76,
+      "switch_jerk_peak": 337.19,
+      "vla_lat_mean_ms": 80.8,
+      "stage_done_log": [
+        [
+          9.15,
+          "G3"
+        ],
+        [
+          19.9,
+          "G2"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 2.22,
+          "attempt": 1,
+          "prompt_tok": 624,
+          "cached_tok": 256,
+          "reasoning_tok": 114,
+          "skills": [
+            "G3"
+          ],
+          "note": "Start by opening the top drawer and placing the bowl inside."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 9.15,
+          "lat_s": 1.897,
+          "attempt": 1,
+          "prompt_tok": 1052,
+          "cached_tok": 512,
+          "reasoning_tok": 174,
+          "skills": [
+            "G2"
+          ],
+          "note": "Bowl stored in top drawer; now move the wine bottle onto the cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 19.9,
+          "lat_s": 1.686,
+          "attempt": 1,
+          "prompt_tok": 1547,
+          "cached_tok": 1024,
+          "reasoning_tok": 49,
+          "skills": [
+            "G7"
+          ],
+          "note": "Bowl and wine bottle done; now turn on the stove."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 4,
+          "t_cap": 36.2,
+          "lat_s": 1.463,
+          "attempt": 1,
+          "prompt_tok": 1936,
+          "cached_tok": 1536,
+          "reasoning_tok": 46,
+          "skills": [
+            "G7"
+          ],
+          "note": "Stove is still off, so retry powering on the stove."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 5,
+          "t_cap": 52.45,
+          "lat_s": 3.07,
+          "attempt": 2,
+          "prompt_tok": 2324,
+          "cached_tok": 2176,
+          "reasoning_tok": 428,
+          "skills": [
+            "G5"
+          ],
+          "note": "G7 has timed out twice; do the plate slide first (G5) to break the stall, then retry turning on the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L2",
+      "scenario_name": "L2_Kitchen_4Task_Drawer",
+      "mode": "A2_Async_NoEpochGate",
+      "success": false,
+      "subgoals_done": 3,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G3",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G3": true,
+        "G2": true,
+        "G7": true,
+        "G5": false
+      },
+      "steps": 1150,
+      "exec_time_s": 57.5,
+      "cloud_freeze_s": 1.89,
+      "replan_wait_s": 3.15,
+      "total_wall_s": 59.39,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 160.66,
+      "switch_jerk_rms": 188.02,
+      "switch_jerk_peak": 367.24,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          9.45,
+          "G3"
+        ],
+        [
+          17.7,
+          "G2"
+        ],
+        [
+          24.4,
+          "G7"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.889,
+          "attempt": 1,
+          "prompt_tok": 628,
+          "cached_tok": 256,
+          "reasoning_tok": 233,
+          "skills": [
+            "G3",
+            "G2",
+            "G7",
+            "G5"
+          ],
+          "note": "Open the top drawer and place the bowl inside, then put the wine bottle on the cabinet, turn on the stove, and push the plate to the front."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 2,
+          "t_cap": 42.65,
+          "lat_s": 2.026,
+          "attempt": 1,
+          "prompt_tok": 1255,
+          "cached_tok": 512,
+          "reasoning_tok": 186,
+          "skills": [
+            "G5"
+          ],
+          "note": "Retry sliding the plate to the front of the stove; the prior attempt timed out."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L2",
+      "scenario_name": "L2_Kitchen_4Task_Drawer",
+      "mode": "A3_Full_DualLoop",
+      "success": false,
+      "subgoals_done": 2,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G2",
+        "G3",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G3": true,
+        "G2": false,
+        "G7": true,
+        "G5": false
+      },
+      "steps": 1150,
+      "exec_time_s": 57.5,
+      "cloud_freeze_s": 1.74,
+      "replan_wait_s": 4.1,
+      "total_wall_s": 59.23,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 6,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 120.7,
+      "switch_jerk_rms": 214.0,
+      "switch_jerk_peak": 694.83,
+      "vla_lat_mean_ms": 81.3,
+      "stage_done_log": [
+        [
+          9.4,
+          "G3"
+        ],
+        [
+          19.7,
+          "G2"
+        ],
+        [
+          26.6,
+          "G7"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.735,
+          "attempt": 1,
+          "prompt_tok": 628,
+          "cached_tok": 256,
+          "reasoning_tok": 226,
+          "skills": [
+            "G3",
+            "G2",
+            "G7",
+            "G5"
+          ],
+          "note": "Open top drawer and place bowl inside, move wine bottle atop cabinet, turn on stove, then slide plate forward."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 2,
+          "t_cap": 44.85,
+          "lat_s": 3.961,
+          "attempt": 1,
+          "prompt_tok": 1232,
+          "cached_tok": 512,
+          "reasoning_tok": 521,
+          "skills": [
+            "G2",
+            "G5"
+          ],
+          "note": "Retry placing the wine bottle on top of the cabinet, then slide the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L3",
+      "scenario_name": "L3_LivingRoom_4Obj_Basket",
+      "mode": "B0_Flat_Pi05",
+      "success": false,
+      "subgoals_done": 0,
+      "subgoals_total": 2,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "S0": false,
+        "S1": false
+      },
+      "steps": 1100,
+      "exec_time_s": 55.0,
+      "cloud_freeze_s": 0.0,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 55.0,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 0,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 112.07,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": 80.8,
+      "stage_done_log": [],
+      "cloud_logs": []
+    },
+    {
+      "track": "chain",
+      "scenario": "L3",
+      "scenario_name": "L3_LivingRoom_4Obj_Basket",
+      "mode": "A0_Serial_M1_Sync",
+      "success": false,
+      "subgoals_done": 1,
+      "subgoals_total": 2,
+      "subgoals_reached_ever": [
+        "S0"
+      ],
+      "subgoal_detail": {
+        "S0": true,
+        "S1": false
+      },
+      "steps": 1030,
+      "exec_time_s": 51.5,
+      "cloud_freeze_s": 8.21,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 59.71,
+      "inter_stage_stall_sum_s": 6.64,
+      "cloud_calls": 3,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 171.79,
+      "switch_jerk_rms": 171.08,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 91.4,
+      "stage_done_log": [
+        [
+          21.2,
+          "S0"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.569,
+          "attempt": 1,
+          "prompt_tok": 495,
+          "cached_tok": 128,
+          "reasoning_tok": 102,
+          "skills": [
+            "S0"
+          ],
+          "note": "Start by putting the alphabet soup and tomato sauce into the empty basket."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 21.2,
+          "lat_s": 1.691,
+          "attempt": 1,
+          "prompt_tok": 895,
+          "cached_tok": 384,
+          "reasoning_tok": 80,
+          "skills": [
+            "S1"
+          ],
+          "note": "Now pack the cream cheese box and butter into the basket."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 3,
+          "t_cap": 51.45,
+          "lat_s": 4.953,
+          "attempt": 1,
+          "prompt_tok": 1293,
+          "cached_tok": 768,
+          "reasoning_tok": 722,
+          "skills": [],
+          "note": "All four grocery items appear packed in the basket."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L3",
+      "scenario_name": "L3_LivingRoom_4Obj_Basket",
+      "mode": "A1_Serial_M2_ExpFade",
+      "success": true,
+      "subgoals_done": 2,
+      "subgoals_total": 2,
+      "subgoals_reached_ever": [
+        "S0",
+        "S1"
+      ],
+      "subgoal_detail": {
+        "S0": true,
+        "S1": true
+      },
+      "steps": 723,
+      "exec_time_s": 36.15,
+      "cloud_freeze_s": 6.99,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 43.14,
+      "inter_stage_stall_sum_s": 3.81,
+      "cloud_calls": 3,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 57.86,
+      "switch_jerk_rms": 150.27,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 80.5,
+      "stage_done_log": [
+        [
+          14.75,
+          "S0"
+        ],
+        [
+          36.1,
+          "S1"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 3.175,
+          "attempt": 1,
+          "prompt_tok": 495,
+          "cached_tok": 256,
+          "reasoning_tok": 60,
+          "skills": [
+            "S0"
+          ],
+          "note": "Start by packing the alphabet soup and tomato sauce into the basket."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 14.75,
+          "lat_s": 1.555,
+          "attempt": 1,
+          "prompt_tok": 853,
+          "cached_tok": 384,
+          "reasoning_tok": 78,
+          "skills": [
+            "S1"
+          ],
+          "note": "Canned items are in the basket; now pack the cream cheese box and butter."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 36.1,
+          "lat_s": 2.259,
+          "attempt": 1,
+          "prompt_tok": 1236,
+          "cached_tok": 768,
+          "reasoning_tok": 112,
+          "skills": [],
+          "note": "done"
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L3",
+      "scenario_name": "L3_LivingRoom_4Obj_Basket",
+      "mode": "A2_Async_NoEpochGate",
+      "success": true,
+      "subgoals_done": 2,
+      "subgoals_total": 2,
+      "subgoals_reached_ever": [
+        "S0",
+        "S1"
+      ],
+      "subgoal_detail": {
+        "S0": true,
+        "S1": true
+      },
+      "steps": 764,
+      "exec_time_s": 38.2,
+      "cloud_freeze_s": 1.84,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 40.04,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 1,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 72.89,
+      "switch_jerk_rms": 157.8,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          15.35,
+          "S0"
+        ],
+        [
+          38.15,
+          "S1"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.843,
+          "attempt": 1,
+          "prompt_tok": 499,
+          "cached_tok": 256,
+          "reasoning_tok": 83,
+          "skills": [
+            "S0",
+            "S1"
+          ],
+          "note": "Basket is empty; first pack the alphabet soup and tomato sauce with S0, then the cream cheese and butter with S1."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L3",
+      "scenario_name": "L3_LivingRoom_4Obj_Basket",
+      "mode": "A3_Full_DualLoop",
+      "success": false,
+      "subgoals_done": 1,
+      "subgoals_total": 2,
+      "subgoals_reached_ever": [
+        "S0"
+      ],
+      "subgoal_detail": {
+        "S0": true,
+        "S1": false
+      },
+      "steps": 1100,
+      "exec_time_s": 55.0,
+      "cloud_freeze_s": 1.58,
+      "replan_wait_s": 3.45,
+      "total_wall_s": 56.58,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 2,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 82.15,
+      "switch_jerk_rms": 130.53,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 81.1,
+      "stage_done_log": [
+        [
+          14.3,
+          "S0"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.577,
+          "attempt": 1,
+          "prompt_tok": 499,
+          "cached_tok": 256,
+          "reasoning_tok": 91,
+          "skills": [
+            "S0",
+            "S1"
+          ],
+          "note": "First pack the alphabet soup and tomato sauce cans, then the cream cheese box and butter."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 2,
+          "t_cap": 44.55,
+          "lat_s": 2.847,
+          "attempt": 1,
+          "prompt_tok": 939,
+          "cached_tok": 384,
+          "reasoning_tok": 195,
+          "skills": [
+            "S1"
+          ],
+          "note": "Canned items are in the basket; the robot is still holding the cream cheese box mid-transfer, so retry S1 to finish packing the cream cheese and butter."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L4",
+      "scenario_name": "L4_Kitchen_Perturb_Straggler",
+      "mode": "B0_Flat_Pi05",
+      "success": false,
+      "subgoals_done": 0,
+      "subgoals_total": 3,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "G7": false,
+        "G2": false,
+        "G5": false
+      },
+      "steps": 1050,
+      "exec_time_s": 52.5,
+      "cloud_freeze_s": 0.0,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 52.5,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 0,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 153.75,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [],
+      "cloud_logs": []
+    },
+    {
+      "track": "chain",
+      "scenario": "L4",
+      "scenario_name": "L4_Kitchen_Perturb_Straggler",
+      "mode": "A0_Serial_M1_Sync",
+      "success": true,
+      "subgoals_done": 3,
+      "subgoals_total": 3,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true
+      },
+      "steps": 771,
+      "exec_time_s": 38.55,
+      "cloud_freeze_s": 9.27,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 47.82,
+      "inter_stage_stall_sum_s": 7.46,
+      "cloud_calls": 6,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 1,
+      "action_jerk_rms": 232.99,
+      "switch_jerk_rms": 211.34,
+      "switch_jerk_peak": 502.49,
+      "vla_lat_mean_ms": 90.5,
+      "stage_done_log": [
+        [
+          5.85,
+          "G7"
+        ],
+        [
+          15.7,
+          "G2"
+        ],
+        [
+          27.8,
+          "G2"
+        ],
+        [
+          38.5,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.805,
+          "attempt": 1,
+          "prompt_tok": 592,
+          "cached_tok": 256,
+          "reasoning_tok": 114,
+          "skills": [
+            "G7"
+          ],
+          "note": "Stove burner is off, so first turn on the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 5.85,
+          "lat_s": 1.467,
+          "attempt": 1,
+          "prompt_tok": 989,
+          "cached_tok": 512,
+          "reasoning_tok": 91,
+          "skills": [
+            "G2"
+          ],
+          "note": "Stove is on; next put the wine bottle on top of the wooden cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 15.7,
+          "lat_s": 1.311,
+          "attempt": 1,
+          "prompt_tok": 1370,
+          "cached_tok": 896,
+          "reasoning_tok": 62,
+          "skills": [
+            "G5"
+          ],
+          "note": "Stove on and bottle on cabinet; next push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_regress",
+          "epoch": 4,
+          "t_cap": 17.7,
+          "lat_s": 1.831,
+          "attempt": 1,
+          "prompt_tok": 1742,
+          "cached_tok": 1280,
+          "reasoning_tok": 18,
+          "skills": [
+            "G2"
+          ],
+          "note": "Wine bottle fell back to the table; redo placing it on top of the cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 5,
+          "t_cap": 27.8,
+          "lat_s": 1.452,
+          "attempt": 1,
+          "prompt_tok": 2052,
+          "cached_tok": 1664,
+          "reasoning_tok": 26,
+          "skills": [
+            "G5"
+          ],
+          "note": "Bottle is on the cabinet; next push the plate to the front of the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 6,
+          "t_cap": 38.5,
+          "lat_s": 1.403,
+          "attempt": 1,
+          "prompt_tok": 2372,
+          "cached_tok": 2048,
+          "reasoning_tok": 36,
+          "skills": [],
+          "note": "done"
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L4",
+      "scenario_name": "L4_Kitchen_Perturb_Straggler",
+      "mode": "A1_Serial_M2_ExpFade",
+      "success": true,
+      "subgoals_done": 3,
+      "subgoals_total": 3,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true
+      },
+      "steps": 629,
+      "exec_time_s": 31.45,
+      "cloud_freeze_s": 14.03,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 45.48,
+      "inter_stage_stall_sum_s": 12.94,
+      "cloud_calls": 6,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 1,
+      "action_jerk_rms": 107.99,
+      "switch_jerk_rms": 225.49,
+      "switch_jerk_peak": 522.54,
+      "vla_lat_mean_ms": 81.3,
+      "stage_done_log": [
+        [
+          4.35,
+          "G7"
+        ],
+        [
+          12.4,
+          "G2"
+        ],
+        [
+          21.75,
+          "G2"
+        ],
+        [
+          31.4,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.095,
+          "attempt": 1,
+          "prompt_tok": 592,
+          "cached_tok": 256,
+          "reasoning_tok": 46,
+          "skills": [
+            "G7"
+          ],
+          "note": "First turn on the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 4.35,
+          "lat_s": 1.161,
+          "attempt": 1,
+          "prompt_tok": 914,
+          "cached_tok": 512,
+          "reasoning_tok": 27,
+          "skills": [
+            "G2"
+          ],
+          "note": "Stove is on; next put the wine bottle on top of the cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 3,
+          "t_cap": 12.4,
+          "lat_s": 1.655,
+          "attempt": 1,
+          "prompt_tok": 1230,
+          "cached_tok": 896,
+          "reasoning_tok": 52,
+          "skills": [
+            "G5"
+          ],
+          "note": "Wine bottle is on the cabinet; next push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_regress",
+          "epoch": 4,
+          "t_cap": 14.45,
+          "lat_s": 1.428,
+          "attempt": 1,
+          "prompt_tok": 1592,
+          "cached_tok": 1152,
+          "reasoning_tok": 48,
+          "skills": [
+            "G2"
+          ],
+          "note": "Wine bottle fell back to the table; re-execute putting it on top of the cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 5,
+          "t_cap": 21.75,
+          "lat_s": 1.816,
+          "attempt": 1,
+          "prompt_tok": 1933,
+          "cached_tok": 1536,
+          "reasoning_tok": 37,
+          "skills": [
+            "G5"
+          ],
+          "note": "Wine bottle is back on the cabinet; next push the plate toward the front of the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 6,
+          "t_cap": 31.4,
+          "lat_s": 6.878,
+          "attempt": 1,
+          "prompt_tok": 2266,
+          "cached_tok": 1920,
+          "reasoning_tok": 48,
+          "skills": [],
+          "note": "Done"
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L4",
+      "scenario_name": "L4_Kitchen_Perturb_Straggler",
+      "mode": "A2_Async_NoEpochGate",
+      "success": true,
+      "subgoals_done": 3,
+      "subgoals_total": 3,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true
+      },
+      "steps": 645,
+      "exec_time_s": 32.25,
+      "cloud_freeze_s": 1.76,
+      "replan_wait_s": 2.75,
+      "total_wall_s": 34.02,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 1,
+      "action_jerk_rms": 103.37,
+      "switch_jerk_rms": 182.91,
+      "switch_jerk_peak": 291.89,
+      "vla_lat_mean_ms": 80.9,
+      "stage_done_log": [
+        [
+          4.4,
+          "G7"
+        ],
+        [
+          11.85,
+          "G2"
+        ],
+        [
+          22.05,
+          "G2"
+        ],
+        [
+          32.2,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.765,
+          "attempt": 1,
+          "prompt_tok": 596,
+          "cached_tok": 256,
+          "reasoning_tok": 132,
+          "skills": [
+            "G7",
+            "G2",
+            "G5"
+          ],
+          "note": "Turn on the stove, then move the wine bottle onto the cabinet, and finally push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_regress",
+          "epoch": 2,
+          "t_cap": 13.85,
+          "lat_s": 1.815,
+          "attempt": 1,
+          "prompt_tok": 1064,
+          "cached_tok": 512,
+          "reasoning_tok": 123,
+          "skills": [
+            "G2",
+            "G5"
+          ],
+          "note": "The stove is already on; redo putting the wine bottle on the cabinet, then push the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L4",
+      "scenario_name": "L4_Kitchen_Perturb_Straggler",
+      "mode": "A3_Full_DualLoop",
+      "success": true,
+      "subgoals_done": 3,
+      "subgoals_total": 3,
+      "subgoals_reached_ever": [
+        "G2",
+        "G5",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true
+      },
+      "steps": 647,
+      "exec_time_s": 32.35,
+      "cloud_freeze_s": 1.56,
+      "replan_wait_s": 2.8,
+      "total_wall_s": 33.91,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 6,
+      "dropped_stale_plans": 1,
+      "action_jerk_rms": 99.12,
+      "switch_jerk_rms": 155.17,
+      "switch_jerk_peak": 280.0,
+      "vla_lat_mean_ms": 81.2,
+      "stage_done_log": [
+        [
+          4.35,
+          "G7"
+        ],
+        [
+          11.9,
+          "G2"
+        ],
+        [
+          22.3,
+          "G2"
+        ],
+        [
+          32.3,
+          "G5"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.561,
+          "attempt": 1,
+          "prompt_tok": 596,
+          "cached_tok": 256,
+          "reasoning_tok": 100,
+          "skills": [
+            "G7",
+            "G2",
+            "G5"
+          ],
+          "note": "Turn on the stove, place the wine bottle on the cabinet, then push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_regress",
+          "epoch": 2,
+          "t_cap": 13.95,
+          "lat_s": 1.926,
+          "attempt": 1,
+          "prompt_tok": 1030,
+          "cached_tok": 512,
+          "reasoning_tok": 117,
+          "skills": [
+            "G2",
+            "G5"
+          ],
+          "note": "Stove is already on; redo putting the wine bottle on the cabinet, then push the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L5",
+      "scenario_name": "L5_Kitchen_Preempt_4Task",
+      "mode": "B0_Flat_Pi05",
+      "success": false,
+      "subgoals_done": 1,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "G7": false,
+        "G2": false,
+        "G5": true,
+        "G1": false
+      },
+      "steps": 1300,
+      "exec_time_s": 65.0,
+      "cloud_freeze_s": 0.0,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 65.0,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 0,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 153.45,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": 81.2,
+      "stage_done_log": [],
+      "cloud_logs": []
+    },
+    {
+      "track": "chain",
+      "scenario": "L5",
+      "scenario_name": "L5_Kitchen_Preempt_4Task",
+      "mode": "A0_Serial_M1_Sync",
+      "success": false,
+      "subgoals_done": 0,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [],
+      "subgoal_detail": {
+        "G7": false,
+        "G2": false,
+        "G5": false,
+        "G1": false
+      },
+      "steps": 0,
+      "exec_time_s": 0.0,
+      "cloud_freeze_s": 1.69,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 1.69,
+      "inter_stage_stall_sum_s": 0,
+      "cloud_calls": 1,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 0.0,
+      "switch_jerk_rms": 0.0,
+      "switch_jerk_peak": 0.0,
+      "vla_lat_mean_ms": null,
+      "stage_done_log": [],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.694,
+          "attempt": 1,
+          "prompt_tok": 587,
+          "cached_tok": 256,
+          "reasoning_tok": 114,
+          "skills": [],
+          "note": "Turn on the stove first by pressing its knob."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L5",
+      "scenario_name": "L5_Kitchen_Preempt_4Task",
+      "mode": "A1_Serial_M2_ExpFade",
+      "success": true,
+      "subgoals_done": 4,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G1",
+        "G2",
+        "G5",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true,
+        "G1": true
+      },
+      "steps": 591,
+      "exec_time_s": 29.55,
+      "cloud_freeze_s": 10.28,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 39.83,
+      "inter_stage_stall_sum_s": 8.91,
+      "cloud_calls": 6,
+      "cloud_retries": 2,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 80.07,
+      "switch_jerk_rms": 225.2,
+      "switch_jerk_peak": 569.24,
+      "vla_lat_mean_ms": 81.3,
+      "stage_done_log": [
+        [
+          6.15,
+          "G7"
+        ],
+        [
+          14.55,
+          "G5"
+        ],
+        [
+          21.65,
+          "G1"
+        ],
+        [
+          29.5,
+          "G2"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_serial",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 1.367,
+          "attempt": 1,
+          "prompt_tok": 587,
+          "cached_tok": 256,
+          "reasoning_tok": 73,
+          "skills": [
+            "G7"
+          ],
+          "note": "Turn on the stove first."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 2,
+          "t_cap": 6.15,
+          "lat_s": 1.352,
+          "attempt": 1,
+          "prompt_tok": 931,
+          "cached_tok": 512,
+          "reasoning_tok": 52,
+          "skills": [
+            "G6"
+          ],
+          "note": "Stove is on; next put the cream cheese in the bowl."
+        },
+        {
+          "tag": "preempt_serial",
+          "epoch": 3,
+          "t_cap": 7.0,
+          "lat_s": 1.562,
+          "attempt": 1,
+          "prompt_tok": 1301,
+          "cached_tok": 896,
+          "reasoning_tok": 119,
+          "skills": [
+            "G5"
+          ],
+          "note": "Push the plate to the front of the stove first."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 4,
+          "t_cap": 14.55,
+          "lat_s": 1.8,
+          "attempt": 1,
+          "prompt_tok": 1725,
+          "cached_tok": 1280,
+          "reasoning_tok": 76,
+          "skills": [
+            "G1"
+          ],
+          "note": "Plate is pushed; next put the black bowl on the stove."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 5,
+          "t_cap": 21.65,
+          "lat_s": 2.19,
+          "attempt": 3,
+          "prompt_tok": 2111,
+          "cached_tok": 1920,
+          "reasoning_tok": 38,
+          "skills": [
+            "G2"
+          ],
+          "note": "Bowl is on the stove; next put the wine bottle on top of the wooden cabinet."
+        },
+        {
+          "tag": "serial_next",
+          "epoch": 6,
+          "t_cap": 29.5,
+          "lat_s": 2.006,
+          "attempt": 1,
+          "prompt_tok": 2468,
+          "cached_tok": 2048,
+          "reasoning_tok": 33,
+          "skills": [],
+          "note": "done"
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L5",
+      "scenario_name": "L5_Kitchen_Preempt_4Task",
+      "mode": "A2_Async_NoEpochGate",
+      "success": false,
+      "subgoals_done": 3,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G1",
+        "G2",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": false,
+        "G1": true
+      },
+      "steps": 1300,
+      "exec_time_s": 65.0,
+      "cloud_freeze_s": 2.13,
+      "replan_wait_s": 6.7,
+      "total_wall_s": 67.13,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 4,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 0,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 111.94,
+      "switch_jerk_rms": 174.91,
+      "switch_jerk_peak": 373.53,
+      "vla_lat_mean_ms": 81.0,
+      "stage_done_log": [
+        [
+          4.5,
+          "G7"
+        ],
+        [
+          33.3,
+          "G2"
+        ],
+        [
+          40.65,
+          "G1"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 2.128,
+          "attempt": 1,
+          "prompt_tok": 591,
+          "cached_tok": 256,
+          "reasoning_tok": 212,
+          "skills": [
+            "G7",
+            "G6",
+            "G5"
+          ],
+          "note": "Turn on the stove, place the cream cheese into the bowl, then push the plate toward the front of the stove."
+        },
+        {
+          "tag": "preempt",
+          "epoch": 2,
+          "t_cap": 5.3,
+          "lat_s": 2.302,
+          "attempt": 1,
+          "prompt_tok": 1150,
+          "cached_tok": 512,
+          "reasoning_tok": 287,
+          "skills": [
+            "G2",
+            "G1",
+            "G5"
+          ],
+          "note": "Stove is already on; move the wine bottle to the cabinet, place the black bowl on the stove, then push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 3,
+          "t_cap": 25.1,
+          "lat_s": 2.633,
+          "attempt": 1,
+          "prompt_tok": 1812,
+          "cached_tok": 1024,
+          "reasoning_tok": 143,
+          "skills": [
+            "G2",
+            "G1",
+            "G5"
+          ],
+          "note": "G2 timed out with the wine bottle still on the table, so retry G2, then place the black bowl on the stove and push the plate to the front of the stove."
+        },
+        {
+          "tag": "replan_timeout",
+          "epoch": 4,
+          "t_cap": 58.9,
+          "lat_s": 2.353,
+          "attempt": 1,
+          "prompt_tok": 2341,
+          "cached_tok": 1792,
+          "reasoning_tok": 165,
+          "skills": [
+            "G5"
+          ],
+          "note": "Only the plate push remains; retry G5 to push the plate to the front of the stove."
+        }
+      ]
+    },
+    {
+      "track": "chain",
+      "scenario": "L5",
+      "scenario_name": "L5_Kitchen_Preempt_4Task",
+      "mode": "A3_Full_DualLoop",
+      "success": true,
+      "subgoals_done": 4,
+      "subgoals_total": 4,
+      "subgoals_reached_ever": [
+        "G1",
+        "G2",
+        "G5",
+        "G6",
+        "G7"
+      ],
+      "subgoal_detail": {
+        "G7": true,
+        "G2": true,
+        "G5": true,
+        "G1": true
+      },
+      "steps": 740,
+      "exec_time_s": 37.0,
+      "cloud_freeze_s": 2.55,
+      "replan_wait_s": 0.0,
+      "total_wall_s": 39.55,
+      "inter_stage_stall_sum_s": 0.0,
+      "cloud_calls": 2,
+      "cloud_retries": 0,
+      "dropped_zombie_chunks": 8,
+      "dropped_stale_plans": 0,
+      "action_jerk_rms": 79.31,
+      "switch_jerk_rms": 164.52,
+      "switch_jerk_peak": 333.6,
+      "vla_lat_mean_ms": 81.0,
+      "stage_done_log": [
+        [
+          4.45,
+          "G7"
+        ],
+        [
+          12.15,
+          "G6"
+        ],
+        [
+          19.35,
+          "G1"
+        ],
+        [
+          29.2,
+          "G5"
+        ],
+        [
+          36.95,
+          "G2"
+        ]
+      ],
+      "cloud_logs": [
+        {
+          "tag": "init_plan",
+          "epoch": 1,
+          "t_cap": 0.0,
+          "lat_s": 2.554,
+          "attempt": 1,
+          "prompt_tok": 591,
+          "cached_tok": 256,
+          "reasoning_tok": 429,
+          "skills": [
+            "G7",
+            "G6",
+            "G5"
+          ],
+          "note": "Turn on the stove, place the cream cheese into the black bowl, then push the plate toward the front of the stove."
+        },
+        {
+          "tag": "preempt",
+          "epoch": 2,
+          "t_cap": 5.3,
+          "lat_s": 5.323,
+          "attempt": 1,
+          "prompt_tok": 1368,
+          "cached_tok": 512,
+          "reasoning_tok": 943,
+          "skills": [
+            "G1",
+            "G5",
+            "G2"
+          ],
+          "note": "Move the bowl onto the stove first to clear the center, push the plate to the front of the stove, then place the wine bottle on top of the cabinet."
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 面向高延迟视觉-语言-动作策略（VLA / VLM / 云端 API）的**多路时间交织（Temporal Interleaving）与指数衰减融合（ExpFade）**闭环控制架构，重点解决大延迟策略在**动态移动目标追踪**中的频率瓶颈、相位滞后与机械抖动问题。
 
-在 `4 × RTX 4090 + Isaac Sim (Franka 7-DoF)` 上用 `π0.5 (pi05_droid 3.3B)` 实测：相比默认的同步 Action Chunking（`1.5 Hz`、`12.70 cm` 误差、`0/6` 阶跃锁止），4 卡时间交织将有效控制频提升至 **`33.3–35.1 Hz`**，动态追踪误差压缩至 **`8.35 cm`（`-34.3%`）**；配合 **`ExpFade` 时间衰减融合**后，在保持追踪精度优于单卡异步（`9.19 vs 9.69 cm`）的前提下，将重规划跳变砍掉 **`-86%`**、关节 RMS Jerk 砍掉 **`-52%`**。同一套调度架构进一步扩展到了双 PCIe 4090 本地 VLM（`Fast-RUA-4B/9B`）、云端多模态 API（`deepseek-flash`），以及**云端 API 规划 + 本地交织 VLA 异步双环**（`S2` 越障 6 阶段分拣 `40.68 → 18.87 s`，`-53.6%`，跨阶段切换 Jerk 相对无门控降 `-33.0%`）。
+在 `4 × RTX 4090 + Isaac Sim (Franka 7-DoF)` 上用 `π0.5 (pi05_droid 3.3B)` 实测：相比默认的同步 Action Chunking（`1.5 Hz`、`12.70 cm` 误差、`0/6` 阶跃锁止），4 卡时间交织将有效控制频提升至 **`33.3–35.1 Hz`**，动态追踪误差压缩至 **`8.35 cm`（`-34.3%`）**；配合 **`ExpFade` 时间衰减融合**后，在保持追踪精度优于单卡异步（`9.19 vs 9.69 cm`）的前提下，将重规划跳变砍掉 **`-86%`**、关节 RMS Jerk 砍掉 **`-52%`**。同一套调度架构进一步扩展到了双 PCIe 4090 本地 VLM（`Fast-RUA-4B/9B`）、云端多模态 API（`deepseek-flash`），以及**云端 API 规划 + 本地交织 VLA 异步双环**（在公开基准 **`LIBERO-10` 40 局**上保持 `90.0%` 成功率同时提速 `-21.7%`、动作 Jerk 降 **`-74.1%`**；在 **`LIBERO-Chain` 25 局**超长程组合上将 `BDDL` 子目标完成率从扁平 VLA 的 `11.8%` 拉到 **`82.4%–88.2%`**）。
 
 ---
 
@@ -222,6 +222,27 @@ e_{\mathrm{ss}} = \sqrt{\left(\frac{\bar{v}}{K_p}\,e^{K_p L_{\mathrm{eff}}} + \b
 - 若只开异步推进而不加 `EpochExpFade` 门控（`A2`），`S1` 切换 Jerk RMS 会从 `262.9` 暴涨到 `537.2`；`A3` 在全部三个场景上相对 `A2` 分别降 **`-34.7% / -23.9% / -41.6%`**，三场景均值比串行 `A1` 还低 `24.7%`。
 - 诚实记录局限：`S3` 中 `A3` 虽完整跑通了 `0.20 s` 滑落检测、`77.0%` KV 缓存重规划与滞后旧 `epoch` 包拦截（`dropped_stale_plans=1`），但二次复抓受限于 100 条演示 LoRA `PICK` 的单次随机性而超时；`A2` 在 `S3` 另触发一次云端空 JSON 回复未重试。完整分析与 3 段挂钟同步实录视频见 [`docs/hierarchical_dual_system.md`](docs/hierarchical_dual_system.md) 与 [`assets/demos/`](assets/demos/)（`07_hierarchical_s2_hurdle6stage.mp4`、`08_hierarchical_s1_dynamic_switch.mp4`、`09_hierarchical_s3_perturb_recovery.mp4`）。
 
+### 5.1 公开基准验证：`LIBERO-10`（40 局）+ `LIBERO-Chain` 超长程组合（25 局）
+
+进一步在**官方 `LIBERO`（MuJoCo + 原生 `BDDL` 谓词）+ 官方 OpenPI `pi05_libero` 权重**（零微调，双 4090 实测 `80.9–88.8 ms` @ `20 Hz`）上跑完 **65 局**无挑拣公开基准验证（脚本 [`src/hierarchical/eval_libero_hierarchical.py`](src/hierarchical/eval_libero_hierarchical.py)，完整逐题与逐局表见 [`docs/libero_hierarchical_chain.md`](docs/libero_hierarchical_chain.md)）：
+
+![LIBERO 65-Episode Public Benchmark Ablation](assets/figures/libero_hierarchical_65ep_ablation.png)
+
+![LIBERO-Chain L1 3-Way Preview](assets/figures/libero_chain_l1_preview.png)
+
+- **Track 1 — 官方 `LIBERO-10`（全 10 题 × 2 trial = 40 局）**：`M2_Interleave_ExpFade` 相对官方同步 `M1_Sync_K5` 保持 **`18/20 (90.0%)`** 成功率零掉点，同步等待从 `102.3` 步清零至 **`0.0` 步**，全量均耗时 `17.77 → 13.92 s`（**`-21.7%`**，成功局 `16.85 → 12.58 s`，**`-25.3%`**），6-DoF 动作 Jerk RMS 从 `183.0` 降至 **`47.4`（`-74.1%`）**（`10/10` 题全部大幅平滑）。
+- **Track 2 — `LIBERO-Chain`（5 个 2–5 任务串联超长程场景 × 5 模式 = 25 局，共 `17` 个 `BDDL` 子目标/模式）**：
+
+| 模式 | 全通局数 | **BDDL 子目标完成率** | 均耗时（剔除空 init） | 成功局均耗时 | 均阶段阻塞 | 均云端调用 | 累计僵尸块 / 过期包 | 全局 Jerk | 切换 Jerk RMS |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `B0_Flat_Pi05`（扁平 VLA） | `0/5` | `2/17 (11.8%)` | `56.00 s` | — | `0.00 s` | `0.0` | `0 / 0` | `148.7` | — |
+| `A0_Serial_M1_Sync` | `2/5` | `11/17 (64.7%)` | `54.95 s` | `46.77 s` | `5.48 s` | `4.0` | `0 / 1` | `210.9` | `183.5` |
+| `A1_Serial_M2_ExpFade` | `3/5` | `12/17 (70.6%)` | `50.53 s` | `42.82 s` | `7.75 s` | `4.8` | `0 / 1` | `104.0` | `203.3` |
+| `A2_Async_NoEpochGate` | `3/5` | **`15/17 (88.2%)`** | `46.70 s` | **`35.65 s`** | **`0.00 s`** | `2.0` | `0 / 1` | `108.4` | `176.2` |
+| **`A3_Full_DualLoop`** | `3/5` | `14/17 (82.4%)` | **`45.26 s`** | `36.84 s` | **`0.00 s`** | **`1.8`** | **`28` / `1`** | **`95.0`** | **`168.2`** |
+
+- 在 4 组规划全通的 **`L4`（击落酒瓶回退 + `+4.5 s` 滞后包）** 上，`A3` 在总耗时（`33.91 s` vs `A0 47.82 s` / `A1 45.48 s`）、调用次数（`2` vs `6`）、全局 Jerk（`99.1`）与切换 Jerk（`155.2`）四项全部第一；在 **`L5`（中途人类抢占改规则）** 上，`A3` 单局 `37.00 s` 内连续完成 5 个官方任务（`G7→G6→[抢占]→G1→G5→G2`），仅调用 `2` 次云端且 `0.00 s` 阶段阻塞。新增的 3 次空 JSON 自动重试 watchdog 在 `A1` 上实际接住 `3` 次瞬态异常（`0` 局永久卡死）。3 段含腕部画中画的挂钟同步视频见 [`assets/demos/`](assets/demos/)（`10_libero_l4_perturb_straggler.mp4`、`11_libero_l1_4task_kitchen.mp4`、`12_libero_l5_preempt_5task.mp4`）。
+
 ---
 
 ## 6. 目录结构与快速复现
@@ -230,19 +251,20 @@ e_{\mathrm{ss}} = \sqrt{\left(\frac{\bar{v}}{K_p}\,e^{K_p L_{\mathrm{eff}}} + \b
 .
 ├── src/
 │   ├── scheduler/                   # 核心调度与融合库（ExpFadeBlender, EpochExpFadeBlender, MonotonicGate, CloudInterleaveScheduler）
-│   ├── hierarchical/                # 云边异步双环（CloudPlanner, AtomicBlackboard, SkillMonitor, VisualPromptTracker, eval_hierarchical_benchmark）
+│   ├── hierarchical/                # 云边异步双环（Isaac Sim 评测 + LIBERO-10/Chain 公开基准评测, CloudPlanner, AtomicBlackboard, SkillMonitor）
 │   ├── vla_isaac/                   # π0.5 算力剖析、4×4090 多卡交织与 Isaac Sim 越障/动态追踪脚本
 │   ├── vlm_dual4090/                # 双 4090 vLLM 压测脚本（M=1 vs TP=2 vs M=2 交织）
 │   └── libero_closed_loop/          # LIBERO-PRO 动态思考路由（v2/v3）与细化机械臂提示词
 ├── scripts/
 │   ├── plot_architecture_diagram.py # 复现架构图 + 交织甘特图 + 理论误差校验曲线
 │   ├── plot_deepseek_interleaving.py# 复现云端交织与乱序矫正三联图
-│   └── plot_hierarchical_ablation.py# 复现云边双环 4 组消融三联图
-├── results/                         # 全部原始 JSON 数据（VLA 追踪/速度扫描、双 4090、DeepSeek 实盘 trace、84 局 LIBERO、12 局双环消融）
-├── docs/                            # 底层实验记录（vla_4gpu_tracking.md, libero_vlm_ablation.md, hierarchical_dual_system.md）
+│   ├── plot_hierarchical_ablation.py# 复现云边双环 4 组消融三联图
+│   └── plot_libero_hierarchical.py  # 复现 LIBERO 65 局公开基准 2×2 消融图
+├── results/                         # 全部原始 JSON 数据（VLA 追踪/速度扫描、双 4090、DeepSeek 实盘 trace、84 局 LIBERO-PRO、12 局 Isaac 双环、65 局 LIBERO-10/Chain）
+├── docs/                            # 底层实验记录（vla_4gpu_tracking.md, libero_vlm_ablation.md, hierarchical_dual_system.md, libero_hierarchical_chain.md）
 └── assets/
     ├── figures/                     # 实验与架构 PNG 图表
-    └── demos/                       # 9 段实录 MP4 对比视频 + 浏览器 60fps 轨迹播放器 (trajectory_player.html)
+    └── demos/                       # 12 段实录 MP4 对比视频 + 浏览器 60fps 轨迹播放器 (trajectory_player.html)
 ```
 
 ```bash
@@ -252,6 +274,7 @@ pip install -r requirements.txt
 python scripts/plot_architecture_diagram.py
 python scripts/plot_deepseek_interleaving.py
 python scripts/plot_hierarchical_ablation.py
+python scripts/plot_libero_hierarchical.py
 
 # 2. 验证 ExpFadeBlender 与 MonotonicGate 核心控制逻辑
 PYTHONPATH=src python -c "
